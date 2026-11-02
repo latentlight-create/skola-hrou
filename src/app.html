@@ -1,0 +1,734 @@
+<title>Zorčina škola</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap">
+<style>
+:root{
+  /* Layout: one-screen app with stacked screens and big touch targets.
+     Palette taken from Zorka's "Slovní druhy" chart: pink for ohebné druhy, blue for slovesa,
+     orange for neohebné druhy, on a sky-blue playground with a warm floor. */
+  --bg:#dff0ff; --floor:#fff2cf; --paper:#ffffff; --ink:#26304a; --muted:#6b7490;
+  --pink:#f0558c; --blue:#2f6de0; --orange:#ff8f1f; --green:#2fbf71; --yellow:#ffd23f;
+  --red:#e63946; --purple:#8e5cf6;
+  --font-display:"Baloo 2","Nunito","Arial Rounded MT Bold",system-ui,sans-serif;
+  --font-body:"Nunito","Baloo 2",system-ui,sans-serif;
+  --radius:22px; --shadow:0 6px 0 rgba(38,48,74,.12);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:18px;line-height:1.35;-webkit-text-size-adjust:100%;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+#app{position:relative;height:100%;overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255,255,255,.7) 0 56px, transparent 57px),
+    radial-gradient(circle at 88% 20%, rgba(255,255,255,.55) 0 80px, transparent 81px),
+    radial-gradient(circle at 70% 6%, rgba(255,255,255,.5) 0 40px, transparent 41px),
+    linear-gradient(180deg,var(--bg) 0%,#ecf7ff 55%,var(--floor) 100%)}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;
+  padding-block:14px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{width:100%;max-width:640px;margin-inline:auto;display:flex;flex-direction:column;gap:14px;min-width:0}
+
+/* ---------- home ---------- */
+.hero{text-align:center;padding-top:6px;display:flex;flex-direction:column;align-items:center;gap:6px}
+h1{font-family:var(--font-display);font-size:clamp(34px,9vw,54px);margin:0;line-height:1.05;text-wrap:balance;color:var(--blue);text-shadow:0 3px 0 #fff}
+.hero p{margin:0;font-weight:800;color:var(--muted)}
+.pillrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:0;border-radius:999px;padding:6px 16px;font-weight:900;box-shadow:var(--shadow);font-size:20px}
+.crew{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.areas{display:grid;gap:12px}
+.areaCard,.exCard{display:flex;align-items:center;gap:14px;background:var(--paper);border:0;border-radius:var(--radius);padding:14px 16px;text-align:left;box-shadow:var(--shadow);border-left:12px solid var(--c);transition:transform .1s;width:100%;min-width:0}
+.areaCard:active,.exCard:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(38,48,74,.12)}
+.areaCard .em,.exCard .em{font-size:40px;line-height:1;flex:none}
+.areaCard b,.exCard b{font-family:var(--font-display);font-size:24px;display:block;line-height:1.1}
+.areaCard small,.exCard small{color:var(--muted);font-weight:800;display:block;font-size:15px;margin-top:3px}
+.exCard .txt{flex:1;min-width:0}
+.exCard .st{font-size:22px;color:var(--yellow);text-shadow:0 2px 0 rgba(0,0,0,.12);flex:none;letter-spacing:1px}
+.exCard .st i{font-style:normal;color:#dfe5f0;text-shadow:none}
+.ex-head{display:flex;align-items:center;gap:10px}
+.ex-head h2{font-family:var(--font-display);font-size:30px;margin:0;line-height:1.05;flex:1;min-width:0}
+.ex-head .em{font-size:34px}
+
+/* ---------- exercise ---------- */
+.topbar{display:flex;align-items:center;gap:10px}
+.iconbtn{width:46px;height:46px;border-radius:14px;border:0;background:#fff;box-shadow:var(--shadow);font-size:22px;flex:none;display:grid;place-items:center}
+.iconbtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(38,48,74,.12)}
+.progress{flex:1;height:16px;background:#fff;border-radius:999px;overflow:hidden;box-shadow:inset 0 2px 0 rgba(0,0,0,.06)}
+#progFill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--yellow));transition:width .4s;border-radius:999px}
+.counter{font-weight:900;font-variant-numeric:tabular-nums;color:var(--muted);flex:none}
+.mascot{display:flex;align-items:center;gap:10px}
+.mface{font-size:50px;line-height:1;flex:none;display:block}
+.mface.jump{animation:jump .5s}
+.bubble{background:#fff;border-radius:18px;padding:10px 14px;font-weight:800;position:relative;box-shadow:var(--shadow);animation:pop .25s;min-width:0}
+.bubble::before{content:"";position:absolute;left:-8px;top:16px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.qcard{background:var(--paper);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-height:90px;min-width:0}
+.qcard.pop{animation:pop .3s}
+.ask{margin:0 0 8px;font-weight:800;color:var(--muted)}
+.sent{margin:0;font-size:22px;font-weight:700;line-height:1.4}
+.sent.big{font-family:var(--font-display);font-size:30px;line-height:1.15}
+.story{font-size:19px;line-height:1.7;margin:0}
+.story .line{display:block}
+mark{background:var(--yellow);border-radius:6px;padding:0 5px;color:var(--ink)}
+.word-big{font-family:var(--font-display);font-size:40px;line-height:1.1;margin:0 0 8px;letter-spacing:.5px}
+.gap{display:inline-block;min-width:1.1em;border-bottom:4px solid #c9d3e6;text-align:center;color:var(--orange);line-height:1.05;padding:0 3px;margin:0 1px;font-weight:900}
+.gap.cur{border-color:var(--orange);background:#fff3d6;border-radius:6px 6px 0 0;animation:pulse 1s infinite}
+.gap.filled{color:var(--green);border-color:var(--green);background:transparent;animation:none}
+.hint{margin:8px 0 0;color:var(--muted);font-weight:800;font-size:16px}
+.symimg{display:block;width:100%;max-width:280px;margin:0 auto 10px;border-radius:14px;border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.options{display:grid;gap:10px;grid-template-columns:1fr;min-width:0}
+.options.letters{grid-template-columns:repeat(4,1fr)}
+.options.groups{grid-template-columns:repeat(4,1fr)}
+.options.two{grid-template-columns:1fr 1fr}
+.options.druhy{grid-template-columns:1fr 1fr}
+.options.images{grid-template-columns:1fr 1fr}
+.opt{background:#fff;border:3px solid transparent;border-radius:18px;padding:12px;font-weight:800;font-size:20px;min-height:58px;box-shadow:var(--shadow);transition:transform .1s;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+.opt:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(38,48,74,.12)}
+.opt.ok{background:var(--green)!important;color:#fff;border-color:#1f9e5a}
+.opt.bad{background:#fde2e4!important;color:var(--red);border-color:var(--red);opacity:.75;animation:shake .35s}
+.opt.o{background:#ffe3ec}.opt.v{background:#dde9ff}.opt.n{background:#ffe9d1}
+.opt.letter{font-family:var(--font-display);font-size:34px;padding:8px}
+.opt.primary{background:var(--blue);color:#fff;border-color:#2457b8}
+.opt.small{font-size:16px;min-height:44px;padding:8px 12px;box-shadow:0 3px 0 rgba(38,48,74,.12)}
+.opt.druhy{font-size:16px;text-align:left;padding:10px 12px;min-height:52px}
+.opt.imgopt{padding:8px}
+.opt.imgopt img{display:block;width:100%;border-radius:12px}
+.opt small{display:block;font-size:14px;color:var(--muted);font-weight:800;margin-top:2px}
+.opt.ok small{color:#e8fff1}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.word{background:#eef3ff;border:3px solid transparent;border-radius:12px;padding:6px 12px;font-size:22px;font-weight:700;line-height:1.2}
+.word.sel{background:var(--yellow);border-color:#e0b100}
+.word.ok{background:var(--green);color:#fff;border-color:#1f9e5a}
+.word.bad{background:#fde2e4;border-color:var(--red);animation:shake .35s}
+textarea{width:100%;font:inherit;font-size:20px;font-weight:700;border:3px solid #cfe0ff;border-radius:14px;padding:10px;resize:none;margin-top:10px;background:#fff;color:var(--ink)}
+textarea:focus{outline:none;border-color:var(--blue)}
+.dictctl{display:flex;gap:8px;flex-wrap:wrap}
+.peek{font-size:22px;font-weight:800;background:#fff3d6;border-radius:12px;padding:8px 12px;margin-top:10px}
+.diff{margin-top:8px;font-size:20px;font-weight:700;overflow-wrap:anywhere}
+.diff b.x{color:#fff;background:var(--red);border-radius:4px;padding:0 3px;font-weight:900}
+.diff .right{color:var(--green);display:block;margin-top:4px}
+.swept{transition:transform .9s cubic-bezier(.4,-.2,.9,.5),opacity .9s;transform:translate(110vw,-12vh) rotate(25deg)!important;opacity:0}
+
+/* ---------- reward show ---------- */
+#reward{position:absolute;inset:0;z-index:20;overflow:hidden}
+#rwBg{position:absolute;inset:0;background:rgba(255,255,255,.72);transition:background .6s}
+#reward.phase3 #rwBg{background:conic-gradient(from 0deg,#ff5e78,#ffd23f,#2fbf71,#2f6de0,#8e5cf6,#ff5e78);animation:disco 2.5s linear infinite;opacity:.9}
+#reward.phase4 #rwBg{background:transparent}
+#reward.phase5 #rwBg,#reward.final #rwBg{background:radial-gradient(ellipse at 50% 110%,#22326e 0%,#0a0f2c 70%)}
+#fw{position:absolute;inset:0;width:100%;height:100%;display:none}
+#reward.phase5 #fw,#reward.final #fw{display:block}
+.banner{position:absolute;top:max(18px,env(safe-area-inset-top,0px));left:16px;right:16px;text-align:center;font-family:var(--font-display);font-size:clamp(26px,7vw,44px);color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25),0 0 18px rgba(0,0,0,.25);line-height:1.1;text-wrap:balance;pointer-events:none;animation:pop .4s}
+#reward.phase1 .banner,#reward.phase4 .banner{color:var(--blue);text-shadow:0 3px 0 #fff,0 0 14px #fff}
+.stage{position:absolute;left:0;right:0;bottom:14%;display:flex;justify-content:center;align-items:flex-end;gap:2vw;pointer-events:none;padding-inline:8px}
+#reward.phase4 .stage,#reward.final .stage{display:none}
+.char{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.char .body{font-size:clamp(44px,13vw,92px);line-height:1;display:block}
+.crew .char .body{font-size:clamp(40px,11vw,64px)}
+.char .tag{font-weight:900;font-size:13px;background:#fff;border-radius:999px;padding:2px 10px;box-shadow:0 3px 0 rgba(38,48,74,.12);white-space:nowrap}
+.char.enter .body{animation:enterUp .9s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*.12s)}
+.char.dance-a .body{animation:danceA .5s ease-in-out infinite}
+.char.dance-b .body{animation:danceB .6s ease-in-out infinite}
+.char.dance-c .body{animation:danceC 1s linear infinite}
+.char.bob .body{animation:bob 1.8s ease-in-out infinite;animation-delay:calc(var(--i)*.2s)}
+.char.jump .body{animation:jump .5s}
+.panel{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);max-width:520px;margin-inline:auto;background:#fff;border-radius:26px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;animation:panelIn .35s;max-height:calc(100% - 32px);overflow:auto}
+.panel h2{font-family:var(--font-display);margin:0;font-size:28px;line-height:1.1;text-wrap:balance}
+.panel .msg{margin:0;font-weight:800;font-size:20px}
+.panel .actor{font-size:84px;line-height:1;animation:act .7s ease-in-out infinite}
+.hints{display:flex;gap:12px;min-height:52px;font-size:42px;line-height:1}
+.hints span{animation:pop .4s both}
+.panel .options{width:100%}
+.bigstars{font-size:54px;letter-spacing:6px;line-height:1}
+.bigstars span{display:inline-block;animation:starIn .6s cubic-bezier(.3,1.5,.5,1) both}
+.bigstars span.dim{opacity:.2;filter:grayscale(1)}
+#sweeper{position:absolute;bottom:10%;left:-160px;font-size:clamp(60px,16vw,110px);line-height:1;pointer-events:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.15));white-space:nowrap}
+#sweeper.go{animation:sweepGo 3.2s linear forwards}
+.puff{position:absolute;font-size:38px;animation:puffOut .8s ease-out forwards;pointer-events:none;transform:translate(-50%,-50%)}
+.note{position:absolute;bottom:32%;font-size:34px;animation:noteUp 1.6s ease-out forwards;pointer-events:none}
+#reward.final .skip{display:none}
+.skip{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.9);border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+.cf{position:absolute;width:10px;height:14px;border-radius:3px;animation:cf .9s ease-out forwards}
+
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes enterUp{from{transform:translateY(140px) scale(.5);opacity:0}60%{transform:translateY(-22px) scale(1.12);opacity:1}to{transform:translateY(0) scale(1)}}
+@keyframes danceA{0%,100%{transform:translateY(0) rotate(-14deg)}50%{transform:translateY(-28px) rotate(14deg)}}
+@keyframes danceB{0%,100%{transform:scale(1,1)}25%{transform:scale(1.15,.85) translateY(6px)}50%{transform:scale(.9,1.15) translateY(-20px)}75%{transform:scale(1.1,.9)}}
+@keyframes danceC{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes disco{to{filter:hue-rotate(360deg)}}
+@keyframes sweepGo{from{left:-160px}to{left:110%}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@keyframes panelIn{0%{transform:translateY(-50%) scale(.6);opacity:0}70%{transform:translateY(-50%) scale(1.06);opacity:1}100%{transform:translateY(-50%) scale(1)}}
+@keyframes starIn{0%{transform:scale(0) rotate(-180deg)}70%{transform:scale(1.4) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+@keyframes noteUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-240px) rotate(20deg);opacity:0}}
+@keyframes puffOut{to{transform:translate(10px,-60%) scale(1.8);opacity:0}}
+@keyframes act{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-14px)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-18px) scale(1.12)}}
+@keyframes pulse{0%,100%{background:#fff3d6}50%{background:#ffe0a3}}
+/* ---------- iPad / tablet tuning ---------- */
+#app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+textarea{-webkit-user-select:text;user-select:text}
+@media (min-width:700px){
+  body{font-size:20px}
+  .wrap{max-width:720px}
+  .opt{min-height:66px;font-size:22px}
+  .opt.druhy{font-size:18px;min-height:58px}
+  .opt.letter{font-size:38px}
+  .options.images{grid-template-columns:repeat(4,1fr)}
+  .options.groups{grid-template-columns:repeat(7,1fr)}
+  .sent{font-size:24px}
+  .word-big{font-size:46px}
+  .story{font-size:21px}
+  .word{font-size:24px}
+  .areaCard b,.exCard b{font-size:26px}
+  .mface{font-size:56px}
+  .bubble{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+
+<div id="app">
+  <section id="home" class="screen">
+    <div class="wrap">
+      <header class="hero">
+        <h1>Ahoj, Zorko! 👋</h1>
+        <p>Vyber si, co dnes procvičíš.</p>
+        <div class="pillrow">
+          <span class="pill">⭐ <b id="totalStars">0</b></span>
+          <button class="pill" id="muteHome" aria-label="Zvuk">🔊</button>
+        </div>
+      </header>
+      <div class="crew" id="homeCrew"></div>
+      <div class="areas" id="areaList"></div>
+    </div>
+  </section>
+
+  <section id="area" class="screen" hidden>
+    <div class="wrap">
+      <div class="ex-head">
+        <button class="iconbtn" id="areaBack" aria-label="Zpět">←</button>
+        <span class="em" id="areaEmoji"></span>
+        <h2 id="areaTitle"></h2>
+      </div>
+      <div class="areas" id="exList"></div>
+    </div>
+  </section>
+
+  <section id="exercise" class="screen" hidden>
+    <div class="wrap">
+      <div class="topbar sweepable">
+        <button class="iconbtn" id="exBack" aria-label="Zpět">←</button>
+        <div class="progress"><div id="progFill"></div></div>
+        <span class="counter" id="counter">1 / 10</span>
+        <button class="iconbtn" id="muteBtn" aria-label="Zvuk">🔊</button>
+      </div>
+      <div class="mascot sweepable">
+        <span class="mface" id="mFace">🐱</span>
+        <div class="bubble" id="bubble">Jdeme na to!</div>
+      </div>
+      <div class="qcard sweepable" id="qPrompt"></div>
+      <div class="options sweepable" id="qOptions"></div>
+    </div>
+  </section>
+
+  <div id="reward" hidden>
+    <div id="rwBg"></div>
+    <canvas id="fw"></canvas>
+    <div id="rwBanner" class="banner"></div>
+    <div id="rwStage" class="stage"></div>
+    <div id="sweeper" hidden>🤖🧹</div>
+    <div id="rwPanel" class="panel" hidden></div>
+    <button id="rwSkip" class="skip">Přeskočit ▸</button>
+  </div>
+  <div id="fx"></div>
+</div>
+
+<script>
+//__SYMBOLS__
+(function(){
+'use strict';
+/* ---------- utils ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const hl=s=>esc(s).replace(/\[([^\]]+)\]/g,'<mark>$1</mark>');
+const gapHTML=w=>esc(w).replace('_','<span class="gap cur">&nbsp;</span>');
+const COLORS=['#f0558c','#2f6de0','#ff8f1f','#2fbf71','#ffd23f','#8e5cf6','#e63946'];
+const FW_COLORS=['#ffffff','#ff4d6d','#4d8bff','#ffd23f','#2fbf71','#ff8f1f','#c77dff'];
+
+/* ---------- sound (WebAudio, no files) ---------- */
+const Snd={
+  ctx:null,muted:false,
+  init(){ if(!this.ctx){ try{ this.ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(this.ctx&&this.ctx.state==='suspended'){ this.ctx.resume().catch(()=>{}); } },
+  now(){ return this.ctx?this.ctx.currentTime:0; },
+  tone(f,t0,dur,o={}){ if(!this.ctx||this.muted) return; const c=this.ctx,os=c.createOscillator(),g=c.createGain(); os.type=o.type||'sine'; os.frequency.setValueAtTime(f,t0); if(o.slide) os.frequency.exponentialRampToValueAtTime(o.slide,t0+dur); g.gain.setValueAtTime(0.0001,t0); g.gain.linearRampToValueAtTime(o.vol||0.2,t0+(o.attack||0.01)); g.gain.exponentialRampToValueAtTime(0.0001,t0+dur); os.connect(g).connect(c.destination); os.start(t0); os.stop(t0+dur+0.05); },
+  noise(t0,dur,vol,cut){ if(!this.ctx||this.muted) return; const c=this.ctx,n=Math.floor(c.sampleRate*dur),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2); const s=c.createBufferSource(); s.buffer=buf; const g=c.createGain(); g.gain.value=vol; const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=cut||900; s.connect(lp).connect(g).connect(c.destination); s.start(t0); },
+  ding(){ const t=this.now(); this.tone(660,t,.12,{type:'triangle',vol:.22}); this.tone(880,t+.1,.18,{type:'triangle',vol:.22}); this.tone(1320,t+.2,.3,{type:'sine',vol:.14}); },
+  buzz(){ const t=this.now(); this.tone(170,t,.28,{type:'sawtooth',vol:.1,slide:110}); },
+  pop(){ const t=this.now(); this.tone(420,t,.09,{type:'square',vol:.06,slide:900}); },
+  fanfare(){ const t=this.now(); [[523,0],[659,.12],[784,.24],[1047,.36]].forEach(([f,d])=>this.tone(f,t+d,.32,{type:'square',vol:.1})); this.tone(1047,t+.5,.7,{type:'triangle',vol:.2}); this.tone(1319,t+.5,.7,{type:'triangle',vol:.12}); },
+  boom(){ const t=this.now(); this.noise(t,.7,.6,700); this.tone(90,t,.5,{type:'sine',vol:.35,slide:40}); },
+  whistle(){ this.tone(380,this.now(),.75,{type:'sine',vol:.06,slide:1500}); },
+  tune(){ const e=.19; if(!this.ctx||this.muted) return 32*e*1000;
+    const t=this.now()+.05;
+    const N={C3:130.8,F3:174.6,G3:196,A3:220,C4:261.6,D4:293.7,E4:329.6,F4:349.2,G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,F5:698.5,G5:784,A5:880,B5:987.8,C6:1046.5};
+    const lead='C5 E5 G5 C6 B5 G5 E5 G5 A4 C5 E5 A5 G5 E5 C5 E5 F4 A4 C5 F5 E5 C5 A4 C5 G4 B4 D5 G5 C6 C6 G5 C6'.split(' ');
+    const bass=['C3','C3','A3','C3','F3','F3','G3','C3'];
+    lead.forEach((n,i)=>this.tone(N[n],t+i*e,e*.9,{type:'square',vol:.065}));
+    bass.forEach((n,b)=>{ this.tone(N[n],t+b*4*e,4*e*.9,{type:'triangle',vol:.13}); this.tone(N[n]*2,t+b*4*e+2*e,2*e*.9,{type:'triangle',vol:.07}); });
+    for(let i=0;i<32;i+=2) this.noise(t+i*e,.035,.07,6000);
+    return 32*e*1000; }
+};
+document.addEventListener('pointerdown',()=>Snd.init(),{passive:true});
+
+/* ---------- characters & phrases ---------- */
+const CHARS=[
+  {id:'micka',name:'Micka',emoji:'🐱'},
+  {id:'robik',name:'Robík',emoji:'🤖'},
+  {id:'kvak',name:'Kvak',emoji:'🐸'},
+  {id:'ryska',name:'Ryška',emoji:'🦊'},
+  {id:'ohnik',name:'Ohník',emoji:'🐉'},
+];
+const CHEERS=['Jo!','Paráda!','Super, Zorko!','Přesně tak!','Trefa!','Výborně!','Ty jsi šikulka!','Bomba!','Jupí!','To je ono!'];
+const TRY_AGAIN=['Hm, zkus to ještě jednou.','Skoro! Zkus jinou.','To ne, ale nevadí. Ještě jednou!','Zkus to znovu, Zorko.'];
+const INTROS=['Jdeme na to, Zorko!','Tak ukaž, co umíš!','Držím ti palce!','Hurá, cvičíme!','Já ti věřím!'];
+const CHARADES=[
+  {a:'Plave',h:['🌊','🏊','🐟']},{a:'Hraje na kytaru',h:['🎸','🎵','🎶']},{a:'Jede na kole',h:['🚲','💨','🛣️']},
+  {a:'Vaří polévku',h:['🍲','🥄','🔥']},{a:'Spí',h:['😴','💤','🛏️']},{a:'Maluje obraz',h:['🎨','🖌️','🖼️']},
+  {a:'Hraje fotbal',h:['⚽','🥅','🏃']},{a:'Chytá ryby',h:['🎣','🐟','🪣']},{a:'Letí letadlem',h:['✈️','☁️','🧳']},
+  {a:'Čte knížku',h:['📖','🤓','💡']},{a:'Staví sněhuláka',h:['⛄','🧤','❄️']},{a:'Fotí',h:['📸','😁','🌄']},
+  {a:'Zalévá kytky',h:['🪴','🚿','💧']},{a:'Hraje na bubny',h:['🥁','🎶','🔊']},{a:'Lyžuje',h:['⛷️','❄️','🏔️']},
+  {a:'Peče dort',h:['🎂','🧁','🔥']},{a:'Hraje hokej',h:['🏒','🥅','🧊']},{a:'Tancuje balet',h:['🩰','🎀','🎵']},
+  {a:'Čistí si zuby',h:['🪥','🦷','😁']},{a:'Hraje na klavír',h:['🎹','🎼','🎵']},
+];
+
+/* ---------- content: slovní druhy ---------- */
+const DRUHY=[
+  {n:1,name:'Podstatná jména',grp:'o'},{n:2,name:'Přídavná jména',grp:'o'},{n:3,name:'Zájmena',grp:'o'},
+  {n:4,name:'Číslovky',grp:'o'},{n:5,name:'Slovesa',grp:'o'},{n:6,name:'Příslovce',grp:'n'},
+  {n:7,name:'Předložky',grp:'n'},{n:8,name:'Spojky',grp:'n'},{n:9,name:'Částice',grp:'n'},{n:10,name:'Citoslovce',grp:'n'},
+];
+const druhCls=n=>n<=4?'o':n===5?'v':'n';
+const SD_WORDS=[
+  {s:'Jednoho dne našel [pes] na cestě kus masa.',d:1},{s:'[Martina] trhala červené šípky.',d:1},
+  {s:'Připrav velký modrý [batoh]!',d:1},{s:'Feně Agře se narodilo pět [štěňat].',d:1},
+  {s:'[Sluníčko] pěkně hřeje.',d:1},{s:'Dávala je do [košíku].',d:1},
+  {s:'Připrav velký [modrý] batoh!',d:2},{s:'Teta Běta žije v [hnědém] domě.',d:2},
+  {s:'Foukal [studený] větřík.',d:2},{s:'Šli jsme po [lesní] pěšině.',d:2},
+  {s:'Martina trhala [červené] šípky.',d:2},{s:'Pes byl moc [chamtivý].',d:2},
+  {s:'[Já] jsem Zorka.',d:3},{s:'[Náš] dědeček ji někdy navštěvuje.',d:3},
+  {s:'Pustil [svůj] kus masa.',d:3},{s:'[Ona] si navlékla nit.',d:3},
+  {s:'[Kdo] to zaklepal?',d:3},{s:'[My] pojedeme do Jičína.',d:3},
+  {s:'Narodilo se [pět] štěňat.',d:4},{s:'Teta pěstuje [devět] keřů pivoněk.',d:4},
+  {s:'Zorka sedí v [první] lavici.',d:4},{s:'Mám [dva] bratry.',d:4},
+  {s:'Na stole leží [tři] jablka.',d:4},{s:'Přišlo [sto] dětí.',d:4},
+  {s:'Okolo cesty [rostou] břízky.',d:5},{s:'Kdy [pojedeme] domů?',d:5},
+  {s:'[Připrav] velký modrý batoh!',d:5},{s:'Popadl ho a [běžel] domů.',d:5},
+  {s:'Vojtěch vše pečlivě [zalévá].',d:5},{s:'Děti [běhají] po zahradě.',d:5},{s:'Pes [spí] v boudě.',d:5},
+  {s:'Jezdíme [často] do Jičína.',d:6},{s:'Sluníčko [pěkně] hřeje.',d:6},
+  {s:'Vojtěch vše [pravidelně] zalévá.',d:6},{s:'[Včera] pršelo.',d:6},
+  {s:'Pes běžel [rychle].',d:6},{s:'Kdy pojedeme [domů]?',d:6},{s:'[Venku] je zima.',d:6},
+  {s:'Pes našel [na] cestě kus masa.',d:7},{s:'Jezdíme často [do] Jičína.',d:7},
+  {s:'Teta žije [v] hnědém domě.',d:7},{s:'Dům stojí [za] městem.',d:7},
+  {s:'Teta je volá [s] úsměvem.',d:7},{s:'Kočka sedí [pod] stolem.',d:7},{s:'Spěchají [k] mámě.',d:7},
+  {s:'Martina trhala šípky [a] dávala je do košíku.',d:8},{s:'[Když] přecházel říčku, spatřil svůj odraz.',d:8},
+  {s:'Chtěl jít ven, [ale] pršelo.',d:8},{s:'Vím, [že] máš ráda zmrzlinu.',d:8},
+  {s:'Chceš jablko, [nebo] hrušku?',d:8},{s:'Zůstal doma, [protože] byl nemocný.',d:8},
+  {s:'[Ať] se ti to povede!',d:9},{s:'[Kéž] by už bylo léto!',d:9},
+  {s:'[Ano], půjdu s tebou.',d:9},{s:'[Ne], dnes nepůjdu.',d:9},{s:'[Prý] bude sněžit.',d:9},
+  {s:'[Haf]! štěkal pes.',d:10},{s:'[Mňau], řekla kočka.',d:10},{s:'[Bác]! Spadl na zem.',d:10},
+  {s:'[Au], to bolí!',d:10},{s:'[Hurá], jedeme na výlet!',d:10},{s:'[Žbluňk]! Maso spadlo do vody.',d:10},
+  {s:'[Kykyryký]! volá kohout.',d:10},
+];
+const VERB_SENT=[
+  {s:'Okolo cesty rostou břízky.',v:['rostou']},
+  {s:'Martina trhala červené šípky a dávala je do košíku.',v:['trhala','dávala']},
+  {s:'Jednoho dne našel pes na cestě kus masa.',v:['našel']},
+  {s:'Popadl ho a běžel domů.',v:['popadl','běžel']},
+  {s:'Když přecházel říčku, spatřil na vodě svůj odraz.',v:['přecházel','spatřil']},
+  {s:'Pustil svůj kus a chtěl chytit ten větší.',v:['pustil','chtěl','chytit']},
+  {s:'Kdy pojedeme domů?',v:['pojedeme']},
+  {s:'Připrav velký modrý batoh!',v:['připrav']},
+  {s:'Teta Běta žije v hnědém domě za městem.',v:['žije']},
+  {s:'Sluníčko pěkně hřeje.',v:['hřeje']},
+  {s:'Děti běhají a fena štěká.',v:['běhají','štěká']},
+  {s:'Na hladině se čeřily vlnky.',v:['čeřily']},
+  {s:'Pes uviděl psa, který držel v tlamě maso.',v:['uviděl','držel']},
+];
+const SELF_ITEMS=[
+  {s:'navlékla si nit',o:['navlékla jsem si nit','navlékla si nit','navlékneš si nit']},
+  {s:'přišívala knoflík',o:['přišívala jsem knoflík','přišíval knoflík','přišívali jste knoflík']},
+  {s:'označila si místo',o:['označila jsem si místo','označil si místo','označíme si místo']},
+  {s:'trhala šípky',o:['trhala jsem šípky','trhali šípky','trhá šípky']},
+  {s:'dávala je do košíku',o:['dávala jsem je do košíku','dával je do košíku','dáváš je do košíku']},
+  {s:'našel kus masa',o:['našla jsem kus masa','našel kus masa','našli jste kus masa']},
+  {s:'běžel domů',o:['běžela jsem domů','běžel domů','běžíme domů']},
+  {s:'spatřil svůj odraz',o:['spatřila jsem svůj odraz','spatřil svůj odraz','spatříš svůj odraz']},
+];
+
+/* ---------- content: psaní i/y a ě ---------- */
+const IY_ITEMS=[
+  {w:'přiš_vala',a:'í',s:'Knoflík přiš_vala pravidelnými stehy.'},
+  {w:'pravideln_mi',a:'ý',s:'Knoflík přišívala pravideln_mi stehy.'},
+  {w:'steh_',a:'y',s:'Knoflík přišívala pravidelnými steh_.'},
+  {w:'Označ_la',a:'i',s:'Označ_la si místo na košili.'},
+  {w:'koš_li',a:'i',s:'Označila si místo na koš_li.'},
+  {w:'kř_dou',a:'í',s:'Označila si místo krejčovskou kř_dou.'},
+  {w:'Kd_ž',a:'y',s:'Kd_ž přecházel říčku, spatřil svůj odraz.'},
+  {w:'ř_čku',a:'í',s:'Když přecházel ř_čku, spatřil svůj odraz.'},
+  {w:'spatř_l',a:'i',s:'Spatř_l na vodě svůj odraz.'},
+  {w:'kter_',a:'ý',s:'Uviděl psa, kter_ držel v tlamě maso.'},
+  {w:'drž_',a:'í',s:'Uviděl psa, který drž_ v tlamě maso.'},
+  {w:'ch_tit',a:'y',s:'Chtěl ch_tit ten větší kus.'},
+  {w:'hlad_ně',a:'i',s:'Na hlad_ně se čeřily vlnky.'},
+  {w:'čeř_ly',a:'i',s:'Na hladině se čeř_ly vlnky.'},
+  {w:'vlnk_',a:'y',s:'Na hladině se čeřily vlnk_.'},
+  {w:'vlastn_',a:'í',s:'Jeho vlastn_ kus masa uplaval.'},
+  {w:'chamtivost_',a:'i',s:'Kvůli chamtivost_ přišel o večeři.'},
+  {w:'př_šel',a:'i',s:'Kvůli chamtivosti př_šel o večeři.'},
+  {w:'večeř_',a:'i',s:'Přišel o svou večeř_.'},
+  {w:'Jič_na',a:'í',s:'Jezdíme často do Jič_na.'},
+  {w:'Jezd_me',a:'í',s:'Jezd_me často do Jičína.'},
+  {w:'š_pky',a:'í',s:'Martina trhala červené š_pky.'},
+  {w:'koš_ku',a:'í',s:'Dávala je do koš_ku.'},
+  {w:'bř_zky',a:'í',s:'Okolo cesty rostou bř_zky.'},
+  {w:'cest_',a:'y',s:'Okolo cest_ rostou břízky.'},
+  {w:'květ_n',a:'i',s:'vůně květ_n'},
+  {w:'studen_',a:'ý',s:'studen_ větřík'},
+  {w:'větř_k',a:'í',s:'studený větř_k'},
+  {w:'lesn_',a:'í',s:'lesn_ pěšina'},
+  {w:'pěš_na',a:'i',s:'lesní pěš_na'},
+  {w:'housk_',a:'y',s:'těsto na housk_'},
+  {w:'měř_tko',a:'í',s:'měř_tko na mapě'},
+  {w:'zeln_',a:'ý',s:'bělásek zeln_'},
+  {w:'r_ba',a:'y',s:'Ve vodě plave r_ba.'},
+  {w:'ž_rafa',a:'i',s:'Ž_rafa má dlouhý krk.'},
+  {w:'ch_trá',a:'y',s:'Ryška je ch_trá liška.'},
+  {w:'c_buli',a:'i',s:'Mamka krájí c_buli.'},
+  {w:'j_dlo',a:'í',s:'Dobré j_dlo voní.'},
+  {w:'hor_',a:'y',s:'Pojedeme na hor_.'},
+  {w:'kuch_ně',a:'y',s:'Z kuch_ně voní buchty.'},
+];
+const E_ITEMS=[
+  {w:'_ta',a:'bě',s:'Teta _ta žije v hnědém domě.',cap:1},{w:'h_dém',a:'ně',s:'Teta Běta žije v h_dém domě.'},
+  {w:'do_',a:'mě',s:'Žije v hnědém do_ za městem.'},{w:'_stem',a:'mě',s:'Dům stojí za _stem.'},
+  {w:'us_vavá',a:'mě',s:'Teta je us_vavá.'},{w:'_deček',a:'dě',s:'Náš _deček ji někdy navštěvuje.'},
+  {w:'_kdy',a:'ně',s:'Náš dědeček ji _kdy navštěvuje.'},{w:'navš_vuje',a:'tě',s:'Dědeček ji někdy navš_vuje.'},
+  {w:'zahra_',a:'dě',s:'Dům stojí v zahra_.'},{w:'Každoroč_',a:'ně',s:'Každoroč_ tu kvetou stromy.'},
+  {w:'_tvích',a:'vě',s:'Zpívají tu na _tvích pěnkavy.'},{w:'_nkavy',a:'pě',s:'Na větvích zpívají _nkavy.'},
+  {w:'jablo_',a:'ně',s:'Voní tu jablo_ i hrušně.'},{w:'hruš_',a:'ně',s:'Voní tu jabloně i hruš_.'},
+  {w:'broskvo_',a:'ně',s:'Kvetou i broskvo_.'},{w:'Fe_',a:'ně',s:'Fe_ Agře se narodilo pět štěňat.'},
+  {w:'k_tnu',a:'vě',s:'Štěňata se narodila v k_tnu.'},{w:'_t',a:'pě',s:'Narodilo se _t štěňat.'},
+  {w:'š_ňat',a:'tě',s:'Narodilo se pět š_ňat.'},{w:'_hají',a:'bě',s:'Štěňata _hají po zahradě.'},
+  {w:'sla_',a:'bě',s:'Štěňata sla_ štěkají.'},{w:'š_kají',a:'tě',s:'Štěňata slabě š_kají.'},
+  {w:'s_chají',a:'pě',s:'Pak s_chají k mámě.'},{w:'má_',a:'mě',s:'Spěchají k má_.'},
+  {w:'prá_',a:'vě',s:'Agra se prá_ líně protahuje.'},{w:'lí_',a:'ně',s:'Agra se právě lí_ protahuje.'},
+  {w:'trá_',a:'vě',s:'Protahuje se v trá_.'},{w:'ús_vem',a:'mě',s:'Teta je volá s ús_vem na tváři.'},
+  {w:'_kně',a:'pě',s:'Sluníčko _kně hřeje.'},{w:'_stuje',a:'pě',s:'Teta _stuje devět keřů pivoněk.'},
+  {w:'de_t',a:'vě',s:'Teta pěstuje de_t keřů.'},{w:'pivo_k',a:'ně',s:'Pěstuje devět keřů pivo_k.'},
+  {w:'záho_',a:'ně',s:'Na záho_ jí vyrostl květák.'},{w:'_loučký',a:'bě',s:'Vyrostl _loučký květák.'},
+  {w:'k_ták',a:'vě',s:'Vyrostl běloučký k_ták.'},{w:'_jaké',a:'ně',s:'Vyrostly i _jaké dýně.'},
+  {w:'dý_',a:'ně',s:'Vyrostly nějaké dý_.'},{w:'_lásek',a:'bě',s:'Nad nimi poletuje _lásek.'},
+  {w:'Voj_ch',a:'tě',s:'Tetin syn Voj_ch vše zalévá.'},{w:'pravidel_',a:'ně',s:'Vojtěch vše pravidel_ zalévá.'},
+  {w:'pečli_',a:'vě',s:'Vojtěch vše pečli_ zalévá.'},{w:'s_chá',a:'pě',s:'Po práci s_chá na oběd.'},
+  {w:'o_d',a:'bě',s:'Po práci spěchá na o_d.'},
+];
+const STORY_TXT=`Jednoho dne našel pes na cest{ě|e,ě} kus masa.
+Popadl ho a b{ě|e,ě}žel dom{ů|u,ú,ů}.
+Kd{y|i,y}ž přecházel ř{í|i,í,y,ý}čku,
+spatř{i|i,í,y,ý}l na vod{ě|e,ě} sv{ů|u,ú,ů}j odraz.
+Uvid{ě|e,ě}l psa, kter{ý|i,í,y,ý} drž{í|i,í,y,ý}
+v tlam{ě|e,ě} ješt{ě|e,ě} v{ě|e,ě}tší kus masa!
+Pustil sv{ů|u,ú,ů}j kus a cht{ě|e,ě}l ch{y|i,í,y,ý}tit ten větš{í|i,í,y,ý}.
+„Kam se jen pod{ě|e,ě}l?“ pod{i|i,í,y,ý}vil se.
+Na hlad{i|i,í,y,ý}ně se čeř{i|i,í,y,ý}ly vlnk{y|i,í,y,ý}
+a jeho vlastn{í|i,í,y,ý} kus masa uplaval.
+Kv{ů|u,ú,ů}li chamtivost{i|i,í,y,ý} př{i|i,í,y,ý}šel nakonec o svou večeř{i|i,í,y,ý}.`;
+function parseStory(txt){ const gaps=[]; const lines=txt.trim().split('\n').map(line=>{ const segs=[]; const re=/\{([^|]+)\|([^}]+)\}/g; let last=0,m; while((m=re.exec(line))){ segs.push({t:line.slice(last,m.index)}); gaps.push({a:m[1],o:m[2].split(',')}); segs.push({g:gaps.length-1}); last=re.lastIndex; } segs.push({t:line.slice(last)}); return segs; }); return {lines,gaps}; }
+const STORY=parseStory(STORY_TXT);
+const DIKTAT=['vůně květin','studený větřík','lesní pěšina','těsto na housky','měřítko na mapě','hrábě na půdě','bělásek zelný','děti běhají','fena se štěňaty',
+  'Okolo cesty rostou břízky.','Kdy pojedeme domů?','Jezdíme často do Jičína.','Připrav velký modrý batoh!','Martina trhala červené šípky a dávala je do košíku.'];
+
+/* ---------- content: státní symboly ---------- */
+const SYMBOLS=[
+  {id:'vlajka',name:'Státní vlajka',fact:'Do roku 1920 byla jen bíločervená. Pak přibyl modrý klín, který symbolizuje Slovensko.'},
+  {id:'trikolora',name:'Trikolóra',fact:'Bílá, červená a modrá jsou barvy naší trikolóry.'},
+  {id:'maly_znak',name:'Malý státní znak',fact:'Stříbrný dvouocasý lev se zlatou korunou na červeném štítě.'},
+  {id:'velky_znak',name:'Velký státní znak',fact:'Má čtyři pole: dvakrát český lev, moravská orlice a slezská orlice.'},
+  {id:'pecet',name:'Státní pečeť',fact:'Kulatá pečeť se státním znakem. Také patří ke státním symbolům.'},
+  {id:'standarta',name:'Vlajka prezidenta (standarta)',fact:'Vlajka prezidenta republiky se jmenuje standarta.'},
+  {id:'hymna',name:'Státní hymna',fact:'První sloka písně Kde domov můj. Slova napsal Josef Kajetán Tyl, hudbu František Škroup, pro hru Fidlovačka.'},
+];
+const SYM_QUIZ=[
+  {q:'Jak se jmenuje píseň, jejíž první sloka je naší hymnou?',o:['Kde domov můj','Čechy krásné, Čechy mé','Ach synku, synku']},
+  {q:'Kdo napsal slova hymny?',o:['Josef Kajetán Tyl','František Škroup','Karel Čapek']},
+  {q:'Kdo složil hudbu k hymně?',o:['František Škroup','Josef Kajetán Tyl','Bedřich Smetana']},
+  {q:'Pro kterou hru byla píseň Kde domov můj napsána?',o:['Fidlovačka','Prodaná nevěsta','Rusalka']},
+  {q:'Jaká byla státní vlajka do roku 1920?',o:['jen bíločervená','modrá a bílá','červená a zlatá']},
+  {q:'Co symbolizuje modrý klín na vlajce?',o:['Slovensko','Moravu','moře']},
+  {q:'Jaké jsou barvy trikolóry?',o:['bílá, červená a modrá','bílá, zelená a modrá','červená, žlutá a modrá']},
+  {q:'Jaké zvíře je v malém státním znaku?',o:['dvouocasý lev','orel','medvěd']},
+  {q:'Jakou barvu má lev v malém státním znaku?',o:['stříbrnou (bílou)','zlatou','černou']},
+  {q:'Co má lev v malém státním znaku na hlavě?',o:['zlatou korunu','klobouk','stříbrnou korunu']},
+  {q:'Jak se říká vlajce prezidenta republiky?',o:['standarta','prapor','korouhev']},
+];
+
+/* ---------- exercises ---------- */
+function qChoice(prompt,options,answer,extra){ return Object.assign({type:'choice',prompt,options,answer},extra||{}); }
+const LETTERS=['i','í','y','ý'], GROUPS=['bě','pě','vě','mě','dě','tě','ně'];
+const EXERCISES={
+  sd1:{area:'sd',icon:'🔢',title:'Urči slovní druh',desc:'Jaký slovní druh je zvýrazněné slovo? Vyber z deseti.',
+    build(){ const by={}; SD_WORDS.forEach(w=>(by[w.d]=by[w.d]||[]).push(w)); return shuffle(Object.values(by).map(arr=>pick(arr))).map(w=>qChoice(
+      `<p class="sent">${hl(w.s)}</p><p class="hint">Jaký slovní druh je zvýrazněné slovo?</p>`,
+      DRUHY.map(d=>({label:d.n+'. '+d.name,value:d.n,cls:'druhy '+druhCls(d.n)})),w.d,{grid:'druhy'})); }},
+  sd2:{area:'sd',icon:'🔀',title:'Ohebný, nebo neohebný?',desc:'Skloňujeme a časujeme, nebo tvar nemění?',
+    build(){ return shuffle(SD_WORDS).slice(0,10).map(w=>{ const d=DRUHY[w.d-1]; return qChoice(
+      `<p class="sent">${hl(w.s)}</p><p class="hint">Zvýrazněné slovo je: ${esc(d.name.toLowerCase())}. Je ohebné, nebo neohebné?</p>`,
+      [{label:'Ohebný',sub:'skloňujeme nebo časujeme',value:'o',cls:'o'},{label:'Neohebný',sub:'tvar nemění',value:'n',cls:'n'}],d.grp,{grid:'two'}); }); }},
+  sd3:{area:'sd',icon:'🏃',title:'Najdi slovesa',desc:'Klepni ve větě na všechna slovesa.',
+    build(){ return shuffle(VERB_SENT).slice(0,8).map(it=>{ const words=it.s.split(' '); const clean=w=>w.replace(/[.,!?„“"]/g,'').toLowerCase(); const answer=new Set(); words.forEach((w,i)=>{ if(it.v.includes(clean(w))) answer.add(i); }); return {type:'tapwords',prompt:'Klepni na všechna slovesa ve větě.',words,answer}; }); }},
+  sd4:{area:'sd',icon:'🙋‍♀️',title:'Řekni to o sobě',desc:'Přečti to, jako bys mluvila o sobě.',
+    build(){ return shuffle(SELF_ITEMS).slice(0,6).map(it=>qChoice(
+      `<p class="hint">Jak to řekneš o sobě?</p><p class="sent big">${esc(it.s)}</p><p class="hint">Já…</p>`,
+      shuffle(it.o.map((o,i)=>({label:o,value:i}))),0)); }},
+  ps1:{area:'ps',icon:'🔡',title:'i, í, y, nebo ý?',desc:'Tvrdé a měkké souhlásky. Doplň správné písmeno.',
+    build(){ return shuffle(IY_ITEMS).slice(0,10).map(it=>qChoice(
+      `<p class="word-big">${gapHTML(it.w)}</p><p class="sent">${gapHTML(it.s)}</p>`,
+      LETTERS.map(l=>({label:l,value:l,cls:'letter'})),it.a,{grid:'letters',fill:it.a,revealText:it.w.replace('_',it.a)})); }},
+  ps2:{area:'ps',icon:'🌳',title:'Skupiny s ě',desc:'bě, pě, vě, mě, dě, tě, ně – z příběhu o tetě Bětě.',
+    build(){ return shuffle(E_ITEMS).slice(0,10).map(it=>{ const fill=it.cap?cap(it.a):it.a; return qChoice(
+      `<p class="word-big">${gapHTML(it.w)}</p><p class="sent">${gapHTML(it.s)}</p>`,
+      GROUPS.map(g=>({label:g,value:g,cls:'letter'})),it.a,{grid:'groups',fill,revealText:it.w.replace('_',fill)}); }); }},
+  ps3:{area:'ps',icon:'🐕',title:'Pes s kusem masa',desc:'Doplň všechna chybějící písmena v příběhu.',
+    build(){ return STORY.gaps.map((g,k)=>qChoice(()=>storyHTML(k),g.o.map(o=>({label:o,value:o,cls:'letter'})),g.a,{grid:'letters',fill:g.a,revealText:g.a})); }},
+  ps4:{area:'ps',icon:'🎧',title:'Diktát',desc:'Poslechni si (nebo si ukaž) a napiš to správně.',
+    build(){ return shuffle(DIKTAT).slice(0,5).map(t=>({type:'type',text:t})); }},
+  sy1:{area:'sy',icon:'🔍',title:'Co je to?',desc:'Poznej státní symbol na obrázku.',
+    build(){ return shuffle(SYMBOLS).map(s=>qChoice(
+      `<img class="symimg" src="${SYM_IMG[s.id]}" alt=""><p class="hint">Který státní symbol je na obrázku?</p>`,
+      shuffle([s,...shuffle(SYMBOLS.filter(x=>x!==s)).slice(0,3)]).map(x=>({label:x.name,value:x.id})),s.id,{explain:s.fact})); }},
+  sy2:{area:'sy',icon:'🖼️',title:'Najdi obrázek',desc:'Který obrázek patří k názvu?',
+    build(){ return shuffle(SYMBOLS).map(s=>qChoice(
+      `<p class="hint">Najdi obrázek:</p><p class="sent big">${esc(s.name)}</p>`,
+      shuffle([s,...shuffle(SYMBOLS.filter(x=>x!==s)).slice(0,3)]).map(x=>({html:`<img src="${SYM_IMG[x.id]}" alt="">`,label:x.name,value:x.id,cls:'imgopt'})),s.id,{grid:'images',explain:s.fact})); }},
+  sy3:{area:'sy',icon:'💡',title:'Víš, že…?',desc:'Otázky o hymně, vlajce a znaku.',
+    build(){ return shuffle(SYM_QUIZ).slice(0,8).map(it=>qChoice(`<p class="sent">${esc(it.q)}</p>`,shuffle(it.o.map((o,i)=>({label:o,value:i}))),0)); }},
+};
+const AREAS=[
+  {id:'sd',title:'Slovní druhy',emoji:'📚',color:'#f0558c',ex:['sd1','sd2','sd3','sd4']},
+  {id:'ps',title:'Psaní i, y a ě',emoji:'✏️',color:'#2f6de0',ex:['ps1','ps2','ps3','ps4']},
+  {id:'sy',title:'Státní symboly',emoji:'🇨🇿',color:'#ff8f1f',ex:['sy1','sy2','sy3']},
+];
+function storyHTML(k){ const html=STORY.lines.map(segs=>'<span class="line">'+segs.map(s=>{ if(s.t!==undefined) return esc(s.t); const g=STORY.gaps[s.g]; if(s.g<k) return `<span class="gap filled">${esc(g.a)}</span>`; if(s.g===k) return '<span class="gap cur">&nbsp;</span>'; return '<span class="gap">&nbsp;</span>'; }).join('')+'</span>').join(''); return `<p class="hint">Doplň chybějící písmeno (${k+1} z ${STORY.gaps.length}).</p><p class="story">${html}</p>`; }
+
+/* ---------- state & storage ---------- */
+const KEY='zorka-skola-v1';
+let store={stars:{},muted:false};
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&typeof s==='object') store=Object.assign(store,s); }catch(e){} Snd.muted=!!store.muted; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }
+const state={area:null,ex:null,qs:[],i:0,errors:0,qErr:0,locked:false,guide:CHARS[0]};
+function totalStars(){ return Object.values(store.stars).reduce((a,b)=>a+b,0); }
+
+/* ---------- screens ---------- */
+function show(id){ ['home','area','exercise'].forEach(s=>{ $('#'+s).hidden=(s!==id); }); $('#'+id).scrollTop=0; }
+function crewHTML(cls){ return CHARS.map((c,i)=>`<div class="char ${cls}" style="--i:${i}" data-c="${c.id}"><span class="body">${c.emoji}</span><span class="tag">${c.name}</span></div>`).join(''); }
+function renderHome(){
+  $('#totalStars').textContent=totalStars();
+  $('#homeCrew').innerHTML=crewHTML('bob');
+  $('#areaList').innerHTML=AREAS.map(a=>{ const got=a.ex.reduce((s,id)=>s+(store.stars[id]||0),0); const max=a.ex.length*3; return `<button class="areaCard" style="--c:${a.color}" data-area="${a.id}"><span class="em">${a.emoji}</span><span><b>${esc(a.title)}</b><small>${a.ex.length} cvičení · ⭐ ${got} / ${max}</small></span></button>`; }).join('');
+  updateMute(); show('home');
+}
+function renderArea(id){
+  const a=AREAS.find(x=>x.id===id); state.area=a;
+  $('#areaTitle').textContent=a.title; $('#areaEmoji').textContent=a.emoji;
+  $('#exList').innerHTML=a.ex.map(eid=>{ const e=EXERCISES[eid]; const st=store.stars[eid]||0; return `<button class="exCard" data-ex="${eid}" style="--c:${a.color}"><span class="em">${e.icon}</span><span class="txt"><b>${esc(e.title)}</b><small>${esc(e.desc)}</small></span><span class="st">${'★'.repeat(st)}<i>${'★'.repeat(3-st)}</i></span></button>`; }).join('');
+  show('area');
+}
+function updateMute(){ const t=store.muted?'🔇':'🔊'; $('#muteHome').textContent=t; $('#muteBtn').textContent=t; }
+function toggleMute(){ store.muted=!store.muted; Snd.muted=store.muted; save(); updateMute(); if(!store.muted){ Snd.init(); Snd.pop(); } }
+
+function startExercise(eid){
+  const e=EXERCISES[eid]; state.ex=Object.assign({id:eid},e); state.area=AREAS.find(a=>a.id===e.area);
+  state.qs=e.build(); state.i=0; state.errors=0; state.qErr=0; state.locked=false; state.guide=pick(CHARS);
+  document.querySelectorAll('#exercise .swept').forEach(el=>el.classList.remove('swept'));
+  $('#mFace').textContent=state.guide.emoji; say(pick(INTROS)); updateMute(); show('exercise'); renderQuestion();
+}
+function cur(){ return state.qs[state.i]; }
+function say(t){ const b=$('#bubble'); b.textContent=t; b.style.animation='none'; void b.offsetWidth; b.style.animation=''; }
+function mascotJump(){ const f=$('#mFace'); f.classList.remove('jump'); void f.offsetWidth; f.classList.add('jump'); }
+function renderQuestion(){
+  const q=cur(); $('#counter').textContent=(state.i+1)+' / '+state.qs.length; $('#progFill').style.width=(state.i/state.qs.length*100)+'%';
+  const P=$('#qPrompt'),O=$('#qOptions'); P.classList.remove('pop'); void P.offsetWidth; P.classList.add('pop');
+  if(q.type==='choice') renderChoice(q,P,O); else if(q.type==='tapwords') renderTap(q,P,O); else renderType(q,P,O);
+  $('#exercise').scrollTop=0;
+}
+function renderChoice(q,P,O){
+  P.innerHTML=typeof q.prompt==='function'?q.prompt():q.prompt;
+  O.className='options sweepable '+(q.grid||'');
+  O.innerHTML=q.options.map((o,i)=>`<button class="opt ${o.cls||''}" data-i="${i}">${o.html||esc(o.label)}${o.sub?`<small>${esc(o.sub)}</small>`:''}</button>`).join('');
+}
+function renderTap(q,P,O){
+  P.innerHTML=`<p class="ask">${esc(q.prompt)}</p><div class="words">${q.words.map((w,i)=>`<button class="word" data-w="${i}">${esc(w)}</button>`).join('')}</div>`;
+  O.className='options sweepable'; O.innerHTML='<button class="opt primary" id="checkBtn">Hotovo ✓</button>';
+}
+function renderType(q,P,O){
+  P.innerHTML=`<p class="ask">Poslechni si to (nebo si to na chvilku ukaž) a napiš:</p><div class="dictctl"><button class="opt small" id="speakBtn"${hasCzVoice()?'':' hidden'}>🔊 Přečíst</button><button class="opt small" id="peekBtn">👀 Ukázat na 3 vteřiny</button></div><div id="peek" class="peek" hidden></div><textarea id="dictIn" rows="2" placeholder="Napiš to sem…" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><div id="dictDiff" class="diff"></div>`;
+  O.className='options sweepable'; O.innerHTML='<button class="opt primary" id="checkBtn">Zkontrolovat ✓</button>';
+}
+function choose(i,btn){
+  if(state.locked||!btn||btn.disabled) return; const q=cur(); const o=q.options[i];
+  if(o.value===q.answer) correct(q,btn); else wrong(q,btn);
+}
+function correct(q,btn){
+  state.locked=true; btn.classList.add('ok'); Snd.ding(); confettiAt(btn); mascotJump();
+  if(q.fill) document.querySelectorAll('#qPrompt .gap.cur').forEach(g=>{ g.textContent=q.fill; g.classList.add('filled'); g.classList.remove('cur'); });
+  say(q.explain?pick(CHEERS)+' '+q.explain:pick(CHEERS));
+  setTimeout(next,q.explain?2600:900);
+}
+function wrong(q,btn){
+  btn.classList.add('bad'); btn.disabled=true; Snd.buzz(); state.qErr++;
+  if(state.qErr===1){ state.errors++; say(pick(TRY_AGAIN)); }
+  else reveal(q);
+}
+function reveal(q){
+  state.locked=true; const idx=q.options.findIndex(o=>o.value===q.answer); const b=$('#qOptions').children[idx]; if(b) b.classList.add('ok');
+  if(q.fill) document.querySelectorAll('#qPrompt .gap.cur').forEach(g=>{ g.textContent=q.fill; g.classList.add('filled'); g.classList.remove('cur'); });
+  say('Správně je: '+(q.revealText||q.options[idx].label)+'. Nevadí, jdeme dál!'); setTimeout(next,2400);
+}
+function checkTap(q){
+  if(state.locked) return; const ws=[...document.querySelectorAll('#qPrompt .word')]; const sel=new Set(ws.filter(w=>w.classList.contains('sel')).map(w=>+w.dataset.w)); const ans=q.answer;
+  const ok=sel.size===ans.size&&[...sel].every(i=>ans.has(i));
+  if(ok){ state.locked=true; ws.forEach(w=>{ if(ans.has(+w.dataset.w)) w.classList.add('ok'); }); Snd.ding(); confettiAt($('#checkBtn')); mascotJump(); say(pick(CHEERS)); setTimeout(next,1000); return; }
+  state.qErr++; Snd.buzz();
+  ws.forEach(w=>{ const i=+w.dataset.w; if(w.classList.contains('sel')&&!ans.has(i)){ w.classList.add('bad'); w.classList.remove('sel'); setTimeout(()=>w.classList.remove('bad'),500); } });
+  if(state.qErr===1){ state.errors++; say(sel.size===0?'Nejdřív nějaké slovo označ. 😊':(ans.size>1?'Ještě to není ono. Hledej všechna slovesa!':'Ještě to není ono. Zkus to znovu!')); if(sel.size===0) state.qErr=0; }
+  else { state.locked=true; ws.forEach(w=>{ w.classList.remove('sel'); if(ans.has(+w.dataset.w)) w.classList.add('ok'); }); const list=q.words.filter((w,i)=>ans.has(i)).map(w=>w.replace(/[.,!?„“"]/g,'')).join(', '); say((ans.size>1?'Slovesa jsou: ':'Sloveso je: ')+list+'.'); setTimeout(next,2600); }
+}
+function norm(s){ return s.toLowerCase().replace(/[.,!?„“"‚‘'’()\-–]/g,'').replace(/\s+/g,' ').trim(); }
+function diffHTML(a,b){
+  const n=a.length,m=b.length; const d=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=0;i<=n;i++)d[i][0]=i; for(let j=0;j<=m;j++)d[0][j]=j;
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  let i=n,j=m; const out=[];
+  while(i>0||j>0){
+    if(i>0&&j>0&&a[i-1]===b[j-1]&&d[i][j]===d[i-1][j-1]){ out.push(esc(a[i-1])); i--; j--; }
+    else if(i>0&&j>0&&d[i][j]===d[i-1][j-1]+1){ out.push('<b class="x">'+esc(a[i-1])+'</b>'); i--; j--; }
+    else if(i>0&&d[i][j]===d[i-1][j]+1){ out.push('<b class="x">'+esc(a[i-1])+'</b>'); i--; }
+    else { out.push('<b class="x">_</b>'); j--; }
+  }
+  return out.reverse().join('');
+}
+function checkType(q){
+  if(state.locked) return; const ta=$('#dictIn'); const got=ta.value;
+  if(!norm(got)){ say('Nejdřív to napiš. 😊'); ta.focus(); return; }
+  if(norm(got)===norm(q.text)){ state.locked=true; $('#dictDiff').innerHTML='<span class="right">'+esc(q.text)+' ✓</span>'; Snd.ding(); confettiAt($('#checkBtn')); mascotJump(); say(pick(CHEERS)); setTimeout(next,1300); return; }
+  state.qErr++; Snd.buzz(); $('#dictDiff').innerHTML=diffHTML(norm(got),norm(q.text));
+  if(state.qErr===1){ state.errors++; say('Něco je jinak. Červená písmenka oprav a zkus to znovu.'); }
+  else { state.locked=true; $('#dictDiff').innerHTML+='<span class="right">Správně: '+esc(q.text)+'</span>'; say('Nevadí, podívej se, jak to má být.'); setTimeout(next,3800); }
+}
+let peekT=null;
+function peek(text){ const p=$('#peek'); if(!p) return; p.textContent=text; p.hidden=false; clearTimeout(peekT); peekT=setTimeout(()=>{ p.hidden=true; },3000); }
+function hasCzVoice(){ try{ return window.speechSynthesis.getVoices().some(v=>/^cs/i.test(v.lang)); }catch(e){ return false; } }
+function speakCz(text){ try{ const u=new SpeechSynthesisUtterance(text); u.lang='cs-CZ'; u.rate=.85; const v=speechSynthesis.getVoices().find(v=>/^cs/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} }
+try{ speechSynthesis.addEventListener('voiceschanged',()=>{ const b=$('#speakBtn'); if(b) b.hidden=!hasCzVoice(); }); }catch(e){}
+function next(){ state.i++; state.qErr=0; state.locked=false; if(state.i>=state.qs.length) finish(); else renderQuestion(); }
+function finish(){
+  $('#progFill').style.width='100%'; const stars=state.errors===0?3:state.errors<=2?2:1;
+  store.stars[state.ex.id]=Math.max(store.stars[state.ex.id]||0,stars); save(); rewardShow(stars);
+}
+
+/* ---------- confetti & puffs ---------- */
+function confettiAt(el){ if(!el) return; const r=el.getBoundingClientRect(); const x=r.left+r.width/2,y=r.top+r.height/2; const fx=$('#fx');
+  for(let i=0;i<18;i++){ const p=document.createElement('i'); p.className='cf'; p.style.left=x+'px'; p.style.top=y+'px'; p.style.background=pick(COLORS); const a=Math.random()*Math.PI*2,d=70+Math.random()*100; p.style.setProperty('--dx',Math.cos(a)*d+'px'); p.style.setProperty('--dy',(Math.sin(a)*d-70)+'px'); p.style.setProperty('--rot',(Math.random()*720-360)+'deg'); fx.appendChild(p); setTimeout(()=>p.remove(),1000); } }
+function puff(x,y){ const p=document.createElement('span'); p.className='puff'; p.textContent='💨'; p.style.left=x+'px'; p.style.top=y+'px'; $('#fx').appendChild(p); setTimeout(()=>p.remove(),900); }
+
+/* ---------- reward show ---------- */
+let skipFlag=false, skipResolve=null, noteTimer=null, finalShown=false;
+function step(ms){ return new Promise(r=>{ if(skipFlag) return r(); const t=setTimeout(()=>{ skipResolve=null; r(); },ms); skipResolve=()=>{ clearTimeout(t); skipResolve=null; r(); }; }); }
+function banner(t){ const b=$('#rwBanner'); b.textContent=t; b.style.animation='none'; void b.offsetWidth; b.style.animation=''; }
+async function rewardShow(stars){
+  const R=$('#reward'); R.hidden=false; skipFlag=false; finalShown=false; R.className='phase1'; $('#rwPanel').hidden=true; $('#sweeper').hidden=true;
+  Snd.fanfare(); banner(pick(['Hotovo! Paráda, Zorko!','Hotovo! Výborně, Zorko!','Hotovo! Hurá, Zorko!']));
+  $('#rwStage').innerHTML=crewHTML('enter');
+  await step(2000); if(skipFlag) return final(stars);
+  R.className='phase2'; await charade(); if(skipFlag) return final(stars);
+  R.className='phase3'; banner('Diskotéka! 🪩'); crewDance(); const ms=Snd.tune(); await step(Math.min(ms,6500)); stopDance(); if(skipFlag) return final(stars);
+  R.className='phase4'; banner('Robík to tu zamete! 🧹'); await sweep(); if(skipFlag) return final(stars);
+  R.className='phase5'; banner('Ohník odpaluje rachejtle! 🧨'); $('#rwStage').innerHTML=''; FW.start(); await step(6500);
+  final(stars);
+}
+function charade(){ return new Promise(res=>{
+  const ch=pick(CHARADES), actor=pick(CHARS), opts=shuffle([ch,...shuffle(CHARADES.filter(c=>c!==ch)).slice(0,2)]);
+  banner(actor.name+' hraje šarádu!');
+  const P=$('#rwPanel'); P.hidden=false;
+  P.innerHTML=`<h2>Hádej, co ${esc(actor.name)} dělá?</h2><div class="actor">${actor.emoji}</div><div class="hints" id="hints"></div><div class="options" id="chOpts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o.a)}</button>`).join('')}</div>`;
+  const H=$('#hints'); const timers=ch.h.map((h,i)=>setTimeout(()=>{ const s=document.createElement('span'); s.textContent=h; H.appendChild(s); Snd.pop(); },800+i*1200));
+  let over=false;
+  const done=msg=>{ over=true; timers.forEach(clearTimeout); P.querySelectorAll('button').forEach(b=>b.disabled=true); banner(msg); setTimeout(()=>{ P.hidden=true; skipResolve=null; res(); },1700); };
+  skipResolve=()=>{ over=true; timers.forEach(clearTimeout); P.hidden=true; skipResolve=null; res(); };
+  $('#chOpts').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||over) return; const o=opts[+b.dataset.i];
+    if(o===ch){ b.classList.add('ok'); Snd.ding(); confettiAt(b); done('Uhodla jsi! 🎉'); }
+    else { b.classList.add('bad'); Snd.buzz(); $('#chOpts').children[opts.indexOf(ch)].classList.add('ok'); done('Haha, skoro! Bylo to: '+ch.a); } });
+}); }
+function crewDance(){ [...$('#rwStage').children].forEach((c,i)=>{ c.className='char '+['dance-a','dance-b','dance-c','dance-a','dance-b'][i%5]; });
+  noteTimer=setInterval(()=>{ const n=document.createElement('span'); n.className='note'; n.textContent=pick(['🎵','🎶','✨','💃','🕺','🪩']); n.style.left=(5+Math.random()*85)+'%'; $('#reward').appendChild(n); setTimeout(()=>n.remove(),1700); },260); }
+function stopDance(){ clearInterval(noteTimer); noteTimer=null; [...$('#rwStage').children].forEach(c=>{ c.className='char'; }); }
+async function sweep(){
+  const sw=$('#sweeper'); sw.hidden=false; sw.classList.remove('go'); void sw.offsetWidth; sw.classList.add('go');
+  const els=[...document.querySelectorAll('#exercise .sweepable')]; const timers=[];
+  els.forEach((el,i)=>{ timers.push(setTimeout(()=>{ if(skipFlag) return; const r=el.getBoundingClientRect(); el.classList.add('swept'); puff(r.left+r.width/2,r.top+r.height/2); Snd.pop(); },500+i*520)); });
+  await step(3400); timers.forEach(clearTimeout); sw.classList.remove('go'); sw.hidden=true;
+  if(skipFlag) return; document.querySelectorAll('#exercise .sweepable').forEach(el=>el.classList.add('swept'));
+}
+function final(stars){
+  if(finalShown) return; finalShown=true; skipFlag=true; skipResolve=null; stopDance();
+  const R=$('#reward'); R.className='final'; $('#sweeper').hidden=true; banner('Zorko, jsi hvězda! 🌟'); if(!FW.on) FW.start();
+  const msgs={3:'Bez jediné chyby! Všechny tři hvězdičky jsou tvoje!',2:'Skvělá práce! Dvě hvězdičky pro tebe.',1:'Dobrá práce! Příště to bude ještě lepší.'};
+  const P=$('#rwPanel'); P.hidden=false;
+  P.innerHTML=`<h2>${esc(state.ex.title)}</h2><div class="bigstars">${[1,2,3].map(n=>`<span class="${n<=stars?'':'dim'}" style="animation-delay:${n*.3}s">⭐</span>`).join('')}</div><p class="msg">${msgs[stars]}</p><div class="options"><button class="opt primary" id="nextEx">Další cvičení ▶</button><button class="opt" id="againEx">🔁 Ještě jednou</button><button class="opt" id="homeEx">🏠 Domů</button></div>`;
+  setTimeout(()=>Snd.fanfare(),300);
+}
+function closeReward(){ const R=$('#reward'); R.hidden=true; R.className=''; FW.stop(); stopDance(); skipFlag=true; skipResolve=null; $('#rwPanel').hidden=true; $('#rwStage').innerHTML=''; R.querySelectorAll('.note').forEach(n=>n.remove()); }
+
+/* ---------- fireworks ---------- */
+const FW={on:false,raf:0,parts:[],rockets:[],lastLaunch:0,ctx:null,W:0,H:0,
+  start(){ const c=$('#fw'); const dpr=Math.min(2,window.devicePixelRatio||1); this.W=c.clientWidth||window.innerWidth; this.H=c.clientHeight||window.innerHeight; c.width=this.W*dpr; c.height=this.H*dpr; this.ctx=c.getContext('2d'); this.ctx.setTransform(dpr,0,0,dpr,0,0); this.parts=[]; this.rockets=[]; this.on=true; this.lastLaunch=0; this.ctx.clearRect(0,0,this.W,this.H); this.raf=requestAnimationFrame(t=>this.loop(t)); },
+  stop(){ this.on=false; cancelAnimationFrame(this.raf); if(this.ctx) this.ctx.clearRect(0,0,this.W,this.H); },
+  launch(){ const x=this.W*(0.15+Math.random()*0.7); this.rockets.push({x,y:this.H+10,vx:(Math.random()-.5)*1.5,vy:-(9+Math.random()*4)*Math.max(.6,this.H/700),color:pick(FW_COLORS),ty:this.H*(0.15+Math.random()*0.35)}); Snd.whistle(); },
+  explode(r){ const n=60+Math.floor(Math.random()*50); const k=Math.max(.6,this.H/700); for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2,s=(2+Math.random()*5)*k; this.parts.push({x:r.x,y:r.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,decay:.011+Math.random()*.012,color:Math.random()<.8?r.color:'#fff',size:2+Math.random()*2.2}); } Snd.boom(); },
+  loop(t){ if(!this.on) return; const ctx=this.ctx; ctx.globalCompositeOperation='destination-out'; ctx.fillStyle='rgba(0,0,0,0.2)'; ctx.fillRect(0,0,this.W,this.H); ctx.globalCompositeOperation='lighter';
+    if(t-this.lastLaunch>560){ this.launch(); this.lastLaunch=t; }
+    this.rockets=this.rockets.filter(r=>{ r.x+=r.vx; r.y+=r.vy; r.vy+=.12; ctx.fillStyle=r.color; ctx.beginPath(); ctx.arc(r.x,r.y,3,0,7); ctx.fill(); if(r.vy>=-1||r.y<=r.ty){ this.explode(r); return false; } return true; });
+    this.parts=this.parts.filter(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=.045; p.vx*=.985; p.vy*=.985; p.life-=p.decay; if(p.life<=0) return false; ctx.globalAlpha=Math.max(0,p.life); ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,7); ctx.fill(); return true; });
+    ctx.globalAlpha=1; this.raf=requestAnimationFrame(tt=>this.loop(tt)); }
+};
+
+/* ---------- events ---------- */
+function bind(){
+  $('#areaList').addEventListener('click',e=>{ const b=e.target.closest('[data-area]'); if(b){ Snd.pop(); renderArea(b.dataset.area); } });
+  $('#exList').addEventListener('click',e=>{ const b=e.target.closest('[data-ex]'); if(b){ Snd.pop(); startExercise(b.dataset.ex); } });
+  $('#areaBack').addEventListener('click',()=>{ Snd.pop(); renderHome(); });
+  $('#exBack').addEventListener('click',()=>{ Snd.pop(); renderArea(state.area.id); });
+  $('#muteHome').addEventListener('click',toggleMute); $('#muteBtn').addEventListener('click',toggleMute);
+  $('#homeCrew').addEventListener('click',e=>{ const c=e.target.closest('.char'); if(!c) return; c.classList.remove('jump'); void c.offsetWidth; c.classList.add('jump'); Snd.pop(); setTimeout(()=>c.classList.remove('jump'),600); });
+  $('#qOptions').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const q=cur(); if(!q) return; if(q.type==='choice') choose(+b.dataset.i,b); else if(b.id==='checkBtn'){ if(q.type==='tapwords') checkTap(q); else checkType(q); } });
+  $('#qPrompt').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const q=cur(); if(!q) return;
+    if(b.classList.contains('word')){ if(!state.locked){ b.classList.toggle('sel'); Snd.pop(); } }
+    else if(b.id==='speakBtn') speakCz(q.text); else if(b.id==='peekBtn'){ Snd.pop(); peek(q.text); } });
+  $('#qPrompt').addEventListener('keydown',e=>{ if(e.target.id==='dictIn'&&e.key==='Enter'){ e.preventDefault(); const q=cur(); if(q&&q.type==='type') checkType(q); } });
+  $('#rwSkip').addEventListener('click',()=>{ skipFlag=true; if(skipResolve) skipResolve(); else if(!finalShown){ /* no step running: nothing to resolve */ } });
+  $('#rwPanel').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.id==='nextEx'){ closeReward(); const list=state.area.ex; const k=list.indexOf(state.ex.id); if(k>=0&&k<list.length-1) startExercise(list[k+1]); else renderArea(state.area.id); }
+    else if(b.id==='againEx'){ closeReward(); startExercise(state.ex.id); }
+    else if(b.id==='homeEx'){ closeReward(); renderHome(); } });
+  window.addEventListener('resize',()=>{ if(FW.on){ FW.stop(); FW.start(); } });
+}
+function start(){ load(); bind(); renderHome(); }
+if(window.claude&&window.claude.hot&&window.claude.hot.ready) window.claude.hot.ready(start); else start();
+})();
+</script>
