@@ -174,7 +174,7 @@ function domov(){
       <h1><span class="tz">Tea + Zorka</span> <span class="rov">=</span> koně</h1>
       <svg class="vlnka" viewBox="0 0 360 22" aria-hidden="true"><path d="M4 12 C30 -2 44 22 70 12 S110 0 136 12 S176 24 202 10 S242 -2 268 12 S318 22 356 8" fill="none" stroke="#b8471f" stroke-width="4" stroke-linecap="round"/></svg>
       <p class="podtitul">Velká koňská encyklopedie</p>
-      <p class="autorky">Vymyslely Tea a Zorka · čti, koukej, hraj si</p>
+      <p class="autorky">Vymyslely Tea a Zorka · čti, koukej, hraj si · <a href="../psi/">🐶 psi</a></p>
       <div class="vybeh"><svg class="kopec" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 40 C200 10 380 30 520 22 C700 12 860 30 1000 18 L1000 100 L0 100Z" fill="#fff"/><path d="M0 60 C220 44 420 58 620 50 C780 44 900 52 1000 48" fill="none" stroke="#dcebf6" stroke-width="3"/></svg></div>
     </section>
     <div class="sekce"><h2>📖 Kapitoly</h2><small>Přečti si kapitolu a pak zkus kvíz – za něj dostaneš rozetu.</small></div>
@@ -184,7 +184,7 @@ function domov(){
     <div class="sekce"><h2>🎀 Moje rozety</h2><small class="pocetRoz"></small></div>
     <div class="rozety"></div>
     <div class="stajSekce"></div>
-    <footer>Nápad a zadání: Tea a Zorka. Fotky z Wikimedia Commons – autoři a licence jsou u každé fotky.<br>Kreslení koně, texty a hry: pro Teu a Zorku, zima 2026.</footer>
+    <footer>Nápad a zadání: Tea a Zorka. Fotky z Wikimedia Commons – autoři a licence jsou u každé fotky.<br>Kreslení koně, texty a hry: pro Teu a Zorku, zima 2026. Sestra stránky: <a href="../psi/">Lada + Zorka = Psi</a>.</footer>
   </div>`);
   app.appendChild(hlavni);
   /* stádo ve výběhu */

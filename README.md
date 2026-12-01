@@ -25,3 +25,13 @@ Samostatná appka na plochu: https://latentlight-create.github.io/skola-hrou/kon
 - `kun.js` = vlastní kreslený SVG kůň (barvy, odznaky, vzory, typy kůň/islanďan/tahoun/hříbě/Převalský, nálady, chody krok–klus–cval–trysk–tölt–mimochod s inverzní kinematikou nohou)
 - `data.js` = texty kapitol, kvízy, plemena, barvy; `foto.js` = fotky z Wikimedia Commons (načítají se odtamtud, autor a licence u každé fotky); `app.js` = stránka a widgety; `hry.js` = hry; bez buildu
 - `?test` zpřístupní `window.__chody`, `window.__kviz`, `window.__parkur` pro automatické testy
+
+## Lada + Zorka = Psi (`psi/`)
+
+Sestra koňské encyklopedie, tentokrát o psech, pro Ladu a Zorku (Jirka: „udělej to samé, ale o psech“, název „Lada + Zorka = Psi“).
+Samostatná appka na plochu: https://latentlight-create.github.io/skola-hrou/psi/
+
+- 13 kapitol (pes, z vlka pes, nos/uši/tlapky, chody, jídlo, spánek, psí řeč a bezpečnost „buď strom“, štěňata, srst a barvy, plemena, husky a spřežení, psí hrdinové, pes v rodině), ke každé kvíz → rozeta
+- 12 her: pexeso (i pro dvě hráčky), velký kvíz, namaluj si psa + psí bouda, agility ve sněhu, najdi pamlsek (čich), nakrm psa, vykoupej psa, co uděláš (bezpečnost), poznej plemeno, jaká je to srst, co ti pes říká, spřežení pro dva
+- `pes.js` = vlastní kreslený SVG pes: tvary 37 plemen (`TVARY`), barvy, vzory (pálení, trikolóra, skvrny, merle, žíhání, maska, husky…), srst (krátká, dlouhá, huňatá, kudrnatá, drsná, hedvábná), uši, ocasy, nálady, pózy (stojí, sedí, leží, úklona, krčí se) a chody; API stejné jako `kone/kun.js`
+- `app.js` = motor převzatý z koní + psí widgety (chody 4 psů, z vlka pes, anatomie, čich, psí vidění, noc v pelíšku, řeč těla, srst, měřicí stěna, spřežení s povely); `hry.js`, `data.js`, `foto.js` (Wikimedia Commons); bez buildu
