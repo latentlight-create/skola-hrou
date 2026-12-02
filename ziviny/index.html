@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Co jíme">
+<meta name="theme-color" content="#f7f5ef">
+<meta name="description" content="Pět skupin živin – k čemu je tělo potřebuje a ve kterých potravinách je najdeš.">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>Co jíme</title>
+<style>
+/* Rozvržení: úvod nahoře, pod ním mřížka 6 sloupců (3 malé karty + 2 široké s tabulkou), na telefonu 2 a 1 sloupec. Barvy a písmo převzaté z Jirkova návrhu. */
+:root{
+  --paper:#f7f5ef; --ink:#203b2e; --sub:#5e7065; --panel:#fffefa; --line:#dce3d8;
+  --brand-bg:#244d36; --brand-fg:#ffffff;
+  --protein-tint:#f9e7d8; --protein:#9a5729;
+  --fat-tint:#e6edcf; --fat:#62782e;
+  --carbs-tint:#f8edc8; --carbs:#98701d;
+  --vit-tint:#f5dfda; --vit:#a45041;
+  --min-tint:#dfeaf1; --min:#466e88;
+  --font:Arial,"Helvetica Neue",Helvetica,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#191e1a; --ink:#ecf2e9; --sub:#b1bfb5; --panel:#242c26; --line:#3c493f;
+  --brand-bg:#b6d2a8; --brand-fg:#183121;
+  --protein-tint:#513827; --protein:#efb07c;
+  --fat-tint:#37432b; --fat:#bdce89;
+  --carbs-tint:#4b4128; --carbs:#e7c56e;
+  --vit-tint:#4d312e; --vit:#f0ac9a;
+  --min-tint:#2c404e; --min:#a2c8e1;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#191e1a; --ink:#ecf2e9; --sub:#b1bfb5; --panel:#242c26; --line:#3c493f;
+  --brand-bg:#b6d2a8; --brand-fg:#183121;
+  --protein-tint:#513827; --protein:#efb07c;
+  --fat-tint:#37432b; --fat:#bdce89;
+  --carbs-tint:#4b4128; --carbs:#e7c56e;
+  --vit-tint:#4d312e; --vit:#f0ac9a;
+  --min-tint:#2c404e; --min:#a2c8e1;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);
+  margin:0;-webkit-text-size-adjust:100%;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:calc(24px + env(safe-area-inset-top,0px)) calc(32px + env(safe-area-inset-bottom,0px))}
+#food-guide{max-width:1040px;margin:0 auto}
+#food-guide header{display:flex;align-items:center;gap:9px;padding-bottom:22px;border-bottom:1px solid var(--line);font-size:19px;font-weight:700;letter-spacing:-.6px}
+#food-guide .brand{display:grid;place-items:center;background:var(--brand-bg);color:var(--brand-fg);width:32px;height:32px;border-radius:10px}
+#food-guide .brand svg{width:19px;height:19px}
+#food-guide .intro{padding:30px 0 25px;max-width:570px}
+#food-guide .eyebrow{font-size:11px;font-weight:700;letter-spacing:1.9px;text-transform:uppercase;color:var(--sub);margin:0 0 10px}
+#food-guide h1{font-size:clamp(29px,5vw,43px);line-height:1.1;letter-spacing:-1.7px;margin:0 0 13px;font-weight:700;text-wrap:balance}
+#food-guide .lead{font-size:15px;line-height:1.6;color:var(--sub);margin:0;max-width:480px}
+#food-guide .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px}
+#food-guide article{grid-column:span 2;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+#food-guide article.details{grid-column:span 3}
+#food-guide .symbol{display:grid;place-items:center;width:45px;height:45px;border-radius:14px;background:var(--tint);color:var(--symbol);margin-bottom:17px}
+#food-guide .symbol svg{width:24px;height:24px}
+#food-guide .protein{--tint:var(--protein-tint);--symbol:var(--protein)}
+#food-guide .fat{--tint:var(--fat-tint);--symbol:var(--fat)}
+#food-guide .carbs{--tint:var(--carbs-tint);--symbol:var(--carbs)}
+#food-guide .vitamins{--tint:var(--vit-tint);--symbol:var(--vit)}
+#food-guide .minerals{--tint:var(--min-tint);--symbol:var(--min)}
+#food-guide h2{font-size:22px;letter-spacing:-.7px;margin:0 0 6px;font-weight:700;line-height:1.2}
+#food-guide .role{font-size:11px;text-transform:uppercase;letter-spacing:.7px;font-weight:700;color:var(--sub);margin:0 0 13px}
+#food-guide .desc{font-size:14px;line-height:1.6;margin:0 0 19px}
+#food-guide h3{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--sub);margin:0 0 10px;font-weight:700}
+#food-guide .sources{font-size:14px;line-height:1.7;margin:0}
+#food-guide dl{margin:0;display:grid;grid-template-columns:76px minmax(0,1fr);font-size:13px;line-height:1.5;gap:9px 10px}
+#food-guide dt{font-weight:700;margin:0}
+#food-guide dd{margin:0;color:var(--sub)}
+#food-guide .note{display:flex;gap:13px;align-items:flex-start;margin-top:18px;padding:18px 0 0;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--sub)}
+#food-guide .note svg{flex-shrink:0;margin-top:3px;width:19px;height:19px}
+#food-guide .note p{margin:0}
+#food-guide .note strong{color:var(--ink)}
+#food-guide footer{margin-top:22px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;letter-spacing:.4px;color:var(--sub)}
+@media(max-width:620px){#food-guide .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#food-guide article,#food-guide article.details{grid-column:span 1}#food-guide article.carbs{grid-column:span 2}#food-guide dl{grid-template-columns:1fr;gap:3px}#food-guide dd{margin-bottom:7px}}
+@media(max-width:420px){#food-guide .grid{grid-template-columns:1fr}#food-guide article,#food-guide article.details,#food-guide article.carbs{grid-column:span 1}#food-guide .intro{padding-top:24px}#food-guide dl{grid-template-columns:76px minmax(0,1fr);gap:9px 10px}#food-guide dd{margin-bottom:0}}
+</style>
+</head>
+<body>
+
+<div id="food-guide">
+<header><span class="brand"><i data-lucide="sprout" aria-hidden="true"></i></span>Co jíme.</header>
+<div class="intro"><p class="eyebrow">Jídlo pod lupou</p><h1>Co se skrývá<br>v našem jídle?</h1><p class="lead">Pět skupin živin, které naše tělo potřebuje. Poznej, k čemu slouží a ve kterých potravinách je najdeš.</p></div>
+<div class="grid">
+<article class="protein"><div class="symbol"><i data-lucide="egg" aria-hidden="true"></i></div><h2>Bílkoviny</h2><p class="role">Stavba a růst</p><p class="desc">Pomáhají tělu růst a obnovovat svaly, kůži i další tkáně.</p><h3>Kde je najdeš</h3><p class="sources">Vejce, maso a ryby<br>Tvaroh, jogurt a sýry<br>Čočka, fazole a cizrna<br>Tofu</p></article>
+<article class="fat"><div class="symbol"><i data-lucide="droplet" aria-hidden="true"></i></div><h2>Tuky</h2><p class="role">Energie do zásoby</p><p class="desc">Tvoří součást buněk a pomáhají vstřebávat vitaminy A, D, E a K.</p><h3>Kde je najdeš</h3><p class="sources">Rostlinné oleje a máslo<br>Ořechy a semínka<br>Avokádo<br>Tučné ryby</p></article>
+<article class="carbs"><div class="symbol"><i data-lucide="wheat" aria-hidden="true"></i></div><h2>Sacharidy</h2><p class="role">Energie pro každý den</p><p class="desc">Dodávají energii pro pohyb i práci mozku. Patří sem cukry a škroby.</p><h3>Kde je najdeš</h3><p class="sources">Chléb a ovesné vločky<br>Rýže a těstoviny<br>Brambory a ovoce<br>Cukr a med</p></article>
+<article class="vitamins details"><div class="symbol"><i data-lucide="carrot" aria-hidden="true"></i></div><h2>Vitaminy</h2><p class="role">Malé množství, velká pomoc</p><p class="desc">Podporují správné fungování těla, například zrak, imunitu a zdraví kostí.</p><dl><dt>Vitamin A</dt><dd>Mrkev, vejce</dd><dt>Vitaminy B</dt><dd>Celozrnné obiloviny, luštěniny, maso</dd><dt>Vitamin C</dt><dd>Paprika, citrusy, brokolice</dd><dt>Vitamin D</dt><dd>Tučné ryby, žloutek</dd><dt>Vitamin E</dt><dd>Ořechy, rostlinné oleje</dd><dt>Vitamin K</dt><dd>Listová zelenina</dd></dl></article>
+<article class="minerals details"><div class="symbol"><i data-lucide="gem" aria-hidden="true"></i></div><h2>Minerální látky</h2><p class="role">Pro kosti, krev i nervy</p><p class="desc">Potřebujeme je pro pevné kosti a zuby, tvorbu krve i fungování svalů a nervů.</p><dl><dt>Vápník</dt><dd>Mléko, jogurt, sýry</dd><dt>Železo</dt><dd>Maso, čočka, fazole</dd><dt>Hořčík</dt><dd>Ořechy, semínka, celozrnné obiloviny</dd><dt>Draslík</dt><dd>Brambory, banány, luštěniny</dd><dt>Jód</dt><dd>Mořské ryby, jodovaná sůl</dd><dt>Zinek</dt><dd>Maso, sýry, dýňová semínka</dd></dl></article>
+</div>
+<div class="note"><i data-lucide="lightbulb" aria-hidden="true"></i><p><strong>Jedna potravina, více živin.</strong> Jogurt obsahuje bílkoviny, tuky, sacharidy i vápník. Uvedené potraviny jsou příklady zdrojů — nepatří vždy jen do jedné skupiny.</p></div>
+<footer><span>Malý průvodce výživou</span><span>Pestrost patří na talíř.</span></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>try{lucide.createIcons();}catch(e){}</script>
+</body>
+</html>

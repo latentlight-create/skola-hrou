@@ -35,3 +35,8 @@ Samostatná appka na plochu: https://latentlight-create.github.io/skola-hrou/psi
 - 12 her: pexeso (i pro dvě hráčky), velký kvíz, namaluj si psa + psí bouda, agility ve sněhu, najdi pamlsek (čich), nakrm psa, vykoupej psa, co uděláš (bezpečnost), poznej plemeno, jaká je to srst, co ti pes říká, spřežení pro dva
 - `pes.js` = vlastní kreslený SVG pes: tvary 37 plemen (`TVARY`), barvy, vzory (pálení, trikolóra, skvrny, merle, žíhání, maska, husky…), srst (krátká, dlouhá, huňatá, kudrnatá, drsná, hedvábná), uši, ocasy, nálady, pózy (stojí, sedí, leží, úklona, krčí se) a chody; API stejné jako `kone/kun.js`
 - `app.js` = motor převzatý z koní + psí widgety (chody 4 psů, z vlka pes, anatomie, čich, psí vidění, noc v pelíšku, řeč těla, srst, měřicí stěna, spřežení s povely); `hry.js`, `data.js`, `foto.js` (Wikimedia Commons); bez buildu
+
+## Co jíme (`ziviny/`)
+
+Jednostránkový přehled pěti skupin živin (bílkoviny, tuky, sacharidy, vitaminy, minerální látky) podle Jirkova návrhu `ziviny-web-navrh.html`.
+https://latentlight-create.github.io/skola-hrou/ziviny/ – jeden soubor `index.html` bez buildu, ikony Lucide z jsDelivr, světlý i tmavý režim. Soukromá kopie jako artifact: https://claude.ai/artifact/UDVmSsvFj8SRZSe3x1zLid
