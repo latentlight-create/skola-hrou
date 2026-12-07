@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Vyber si oblečení</title>
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://image.hm.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  dětská výloha: hravá, ale přehledná, holka si vybírá jednu věc pro tátu
+   IDEA   šatní tyč v obchodě: každá věc visí s papírovou visačkou s cenou, vybraná věc je přání pro tátu
+   PICTURE mřížka oblečení s velkými fotkami je sama obrazem; detail = velká fotka + barvy + velikosti
+   COLOUR malinová #e2336b pás nahoře, slunečná žlutá #ffd23f visačky, inkoust #231942, bílá plocha
+   TYPE   Baloo 2 (nadpisy, ceny) + Nunito (text)
+   LAYOUT pás s nadpisem a výběrem holky, lepicí lišta velikost + kategorie, mřížka 2–5 sloupců; detail přes celou obrazovku */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#18121f);--ink:light-dark(#231942,#f5f0ff);--soft:light-dark(#f4f1ee,#262030);--line:light-dark(#ebe4de,#3a3048);--muted:light-dark(#655c78,#bdb3cf);--rasp:#e2336b;--rasp2:light-dark(#c4205a,#ff5c8f);--sun:#ffd23f;--sale:light-dark(#cf1124,#ff6b75)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.pad{padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.top{background:var(--rasp);color:#fff;padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:18px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(32px,5.4vw,48px);font-weight:800}
+.top p{margin:4px 0 0;font-weight:700;opacity:.92}
+.kdo{display:flex;gap:10px;flex-wrap:wrap}
+.kdo button{border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:16px;padding:8px 18px;min-height:56px;text-align:left;line-height:1.15}
+.kdo button b{display:block;font:800 22px/1.1 "Baloo 2",sans-serif}
+.kdo button small{font-weight:700;font-size:14px;opacity:.9}
+.kdo button[aria-pressed=true]{background:#fff;color:var(--rasp2);border-color:#fff}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:10px;padding-bottom:10px;display:grid;gap:8px}
+.row{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-block:2px}
+.row::-webkit-scrollbar{display:none}
+.row .lab{flex:none;font-weight:800;font-size:15px;color:var(--muted);margin-right:2px}
+.chip{flex:none;border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:0 16px;min-height:44px;font-weight:800;font-size:16px;white-space:nowrap}
+.chip small{font-weight:700;color:var(--muted);margin-left:4px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] small{color:inherit;opacity:.75}
+.prani{background:var(--sun);color:#231942;padding-top:12px;padding-bottom:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.prani img{width:54px;height:81px;object-fit:cover;border-radius:8px;background:#fff;flex:none}
+.prani div{flex:1 1 220px}
+.prani b{font-family:"Baloo 2",sans-serif;font-size:20px;display:block;line-height:1.1}
+.prani button{border:2px solid #231942;background:transparent;border-radius:12px;min-height:44px;padding:0 14px;font-weight:800;color:#231942}
+.info{color:var(--muted);font-weight:700;font-size:15px;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,calc(50% - 8px)),1fr));gap:22px 16px;padding-top:12px;padding-bottom:40px}
+.card{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:8px}
+.ph{display:block;aspect-ratio:2/3;background:var(--soft);border-radius:14px;overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.card:active .ph img{transform:scale(.97)}
+.nm{font-weight:700;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:baseline;gap:6px;background:var(--sun);color:#231942;font:800 17px/1 "Baloo 2",sans-serif;padding:6px 10px 5px 20px;border-radius:4px 10px 10px 4px;position:relative;white-space:nowrap}
+.tag::before{content:"";position:absolute;left:7px;top:50%;width:7px;height:7px;margin-top:-4px;border-radius:50%;background:var(--bg)}
+.tag.sale{background:var(--rasp);color:#fff}
+.tag s{font:700 13px Nunito,sans-serif;opacity:.85}
+.dots{display:flex;gap:4px;align-items:center;font-size:13px;font-weight:800;color:var(--muted)}
+.dots i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;font-weight:700;color:var(--muted)}
+.empty b{display:block;font:800 26px "Baloo 2",sans-serif;color:var(--ink);margin-bottom:6px}
+.foot{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding-top:16px;padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;display:none}
+.sheet.on{display:block}
+.shead{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:max(10px,env(safe-area-inset-top,0px));padding-bottom:10px;border-bottom:1px solid var(--line)}
+.back{border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:0 16px;font-weight:800}
+.det{display:grid;gap:22px;padding-top:18px;padding-bottom:max(32px,env(safe-area-inset-bottom,0px))}
+@media(min-width:820px){.det{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:start}.det .gal{position:sticky;top:84px}}
+.big{aspect-ratio:2/3;max-height:78vh;margin-inline:auto;background:var(--soft);border-radius:18px;overflow:hidden}
+.big img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.thumbs button{width:52px;aspect-ratio:2/3;padding:0;border:3px solid transparent;border-radius:10px;overflow:hidden;background:var(--soft)}
+.thumbs button[aria-pressed=true]{border-color:var(--rasp)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.det h2{font-size:clamp(30px,4.4vw,40px);font-weight:800}
+.det h3{font:800 20px/1.2 "Baloo 2",sans-serif;margin:22px 0 10px}
+.det h3 span{font:700 16px Nunito,sans-serif;color:var(--muted)}
+.price{margin-top:10px}
+.price .tag{font-size:24px;padding:8px 14px 7px 26px}
+.price .tag::before{left:9px;width:9px;height:9px;margin-top:-5px}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px}
+.cols button{padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;background:var(--soft);aspect-ratio:2/3;position:relative}
+.cols button img{width:100%;height:100%;object-fit:cover;display:block}
+.cols button[aria-pressed=true]{border-color:var(--rasp)}
+.cols button.ne img{opacity:.35}
+.sizes{display:flex;flex-wrap:wrap;gap:10px}
+.sizes button{border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:52px;padding:4px 14px;font-weight:800;font-size:16px;line-height:1.15}
+.sizes button small{display:block;font-weight:700;font-size:13px;color:var(--muted)}
+.sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sizes button[aria-pressed=true] small{color:inherit;opacity:.8}
+.sizes button.moje{border-color:var(--rasp)}
+.sizes button:disabled{opacity:.4;text-decoration:line-through;cursor:default}
+.hint{color:var(--muted);font-weight:700;margin:10px 0 0;font-size:15px}
+.cta{margin-top:26px;display:grid;gap:12px}
+.go{border:0;border-radius:18px;background:var(--rasp);color:#fff;min-height:64px;font:800 26px/1 "Baloo 2",sans-serif;padding:0 22px}
+.go:disabled{background:var(--line);color:var(--muted);cursor:default}
+.ext{color:var(--muted);font-weight:700;font-size:15px;text-align:center}
+.ext a{color:inherit}
+.modal{position:fixed;inset:0;z-index:30;background:rgba(24,18,31,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.box{background:var(--bg);color:var(--ink);border-radius:22px;width:min(560px,100%);max-height:calc(100% - 16px);overflow-y:auto;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.box h2{font-size:30px}
+.sum{display:flex;gap:16px;margin:16px 0;align-items:center}
+.sum img{width:96px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;background:var(--soft);flex:none}
+.sum p{margin:2px 0;font-weight:700}
+.sum p b{font-family:"Baloo 2",sans-serif;font-size:20px;line-height:1.1;display:block}
+.box label{display:block;font-weight:800;margin:6px 0 6px}
+.box textarea{width:100%;min-height:84px;font:16px/1.4 Nunito,sans-serif;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical}
+.box textarea:focus,.chip:focus-visible,.go:focus-visible,.sizes button:focus-visible,.cols button:focus-visible,.card:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btns{display:grid;gap:10px;margin-top:16px}
+.btns a.go{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.btns .back{min-height:52px}
+.ok{background:var(--soft);border-radius:14px;padding:14px;margin-top:14px;font-weight:700}
+.ok b{font-family:"Baloo 2",sans-serif;font-size:22px;display:block}
+.small{font-size:14px;color:var(--muted);font-weight:700;margin-top:12px}
+.small button{border:2px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:0 12px;font-weight:800;margin-top:8px}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
+</style>
+</head>
+<body>
+<header class="top pad">
+  <div>
+    <h1>Vyber si jednu věc</h1>
+    <p>Ťukni na oblečení, vyber barvu a velikost a pošli přání tátovi.</p>
+  </div>
+  <div class="kdo" id="kdo">
+    <button type="button" data-kdo="L" aria-pressed="true"><b>Lada</b><small>9–14 let</small></button>
+    <button type="button" data-kdo="Z" aria-pressed="false"><b>Zorka</b><small>2–8 let</small></button>
+  </div>
+</header>
+<div id="prani"></div>
+<nav class="bar pad" aria-label="Filtry">
+  <div class="row" id="vel"></div>
+  <div class="row" id="cats"></div>
+</nav>
+<main class="pad">
+  <p class="info" id="info">Načítám nabídku…</p>
+  <div class="grid" id="grid"></div>
+</main>
+<footer class="foot pad" id="foot"></footer>
+
+<section class="sheet" id="sheet" aria-modal="true" role="dialog" aria-label="Detail oblečení">
+  <div class="shead pad"><button type="button" class="back" data-act="zpet">← Zpět na všechno</button></div>
+  <div class="det pad" id="det"></div>
+</section>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Poslat přání"><div class="box" id="box"></div></div>
+
+<script src="data.js"></script>
+<script>
+{
+const D = window.DATA;
+const MAIL = ['latentlight', 'gmail.com'].join('@');
+const KDO = {
+  L: {jm: 'Lada', vek: '9–14 let', vel: [134, 140, 146, 152, 158, 164, 170]},
+  Z: {jm: 'Zorka', vek: '2–8 let', vel: [98, 104, 110, 116, 122, 128, 134, 140]}
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const img = (h, w) => h ? `https://image.hm.com/assets/hm/${h.slice(0, 2)}/${h.slice(2, 4)}/${h}.jpg?imwidth=${w}` : '';
+const kc = x => Math.round(Number(x)).toLocaleString('cs-CZ') + ' Kč';
+const KEY = 'obleceni-v1';
+let S = {kdo: 'L', vel: {}, cat: -1, volba: {}};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+if (!KDO[S.kdo]) S.kdo = 'L';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const rng = lab => {
+  const t = String(lab).replace(/\([^)]*\d+\s*(Y|M)[^)]*\)/gi, '');
+  const n = (t.match(/\d+/g) || []).map(Number).filter(x => x >= 50 && x <= 200);
+  return n.length ? [Math.min(...n), Math.max(...n)] : null;
+};
+const sedi = (lab, v) => { if (!v) return true; const r = rng(lab); return !r || (r[0] <= v && v <= r[1]); };
+const skladem = (p, ci) => p.s.map((_, j) => j).filter(j => p.v[ci][4] & (1 << j));
+const barvaOk = (p, ci, v) => skladem(p, ci).some(j => sedi(p.s[j], v));
+
+for (const sec of ['L', 'Z']) {
+  const buckets = [];
+  D[sec].forEach(p => { (buckets[p.c[0]] = buckets[p.c[0]] || []).push(p); });
+  const out = [];
+  for (let r = 0; out.length < D[sec].length; r++) buckets.forEach(b => { if (b && b[r]) out.push(b[r]); });
+  D[sec] = out.filter(p => p.v.some((_, ci) => skladem(p, ci).length));
+}
+
+const v0 = () => S.vel[S.kdo] || 0;
+const najdi = i => D[S.kdo].find(p => p.i === i);
+const hlavni = (p, v) => {
+  const s = p.v.findIndex(c => c[0] === p.sel);
+  if (s >= 0 && barvaOk(p, s, v)) return s;
+  const f = p.v.findIndex((_, ci) => barvaOk(p, ci, v));
+  return f >= 0 ? f : Math.max(s, 0);
+};
+
+function drawTop() {
+  document.querySelectorAll('#kdo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.kdo === S.kdo));
+  const v = v0();
+  $('#vel').innerHTML = '<span class="lab">Moje velikost</span>' +
+    `<button type="button" class="chip" data-vel="0" aria-pressed="${!v}">Všechny</button>` +
+    KDO[S.kdo].vel.map(x => `<button type="button" class="chip" data-vel="${x}" aria-pressed="${v === x}">${x}</button>`).join('');
+  const inSize = D[S.kdo].filter(p => p.v.some((_, ci) => barvaOk(p, ci, v)));
+  $('#cats').innerHTML = `<button type="button" class="chip" data-cat="-1" aria-pressed="${S.cat < 0}">Všechno<small>${inSize.length}</small></button>` +
+    D.cats.map((n, ci) => {
+      const k = inSize.filter(p => p.c.includes(ci)).length;
+      return k ? `<button type="button" class="chip" data-cat="${ci}" aria-pressed="${S.cat === ci}">${esc(n)}<small>${k}</small></button>` : '';
+    }).join('');
+  const w = S.volba[S.kdo];
+  $('#prani').innerHTML = w ? `<div class="prani pad"><img src="${img(w.h, 300)}" alt=""><div><b>Tvoje přání: ${esc(w.n)}</b>${esc(w.barva)}, velikost ${esc(w.vel)} · poslané tátovi ${esc(w.kdy)}</div><button type="button" data-act="zrus">Vybrat znovu</button></div>` : '';
+}
+
+function drawGrid() {
+  const v = v0();
+  const arr = D[S.kdo].filter(p => (S.cat < 0 || p.c.includes(S.cat)) && p.v.some((_, ci) => barvaOk(p, ci, v)));
+  const k = KDO[S.kdo];
+  $('#info').textContent = `${k.jm}: ${arr.length} ${arr.length === 1 ? 'věc' : arr.length < 5 ? 'věci' : 'věcí'}` + (v ? ` skladem ve velikosti ${v}` : '') + (S.cat >= 0 ? ` · ${D.cats[S.cat]}` : '');
+  $('#grid').innerHTML = arr.length ? arr.map(p => {
+    const ci = hlavni(p, v);
+    const ok = p.v.filter((_, i) => barvaOk(p, i, v));
+    const dots = ok.slice(0, 5).map(c => `<i style="background:#${esc(c[2])}"></i>`).join('') + (ok.length > 5 ? `+${ok.length - 5}` : '');
+    const cena = p.rp ? `<span class="tag sale">${kc(p.rp)}<s>${kc(p.p)}</s></span>` : `<span class="tag">${kc(p.p)}</span>`;
+    return `<button type="button" class="card" data-p="${esc(p.i)}"><span class="ph"><img loading="lazy" decoding="async" src="${img(p.v[ci][3], 564)}" alt="${esc(p.n)}, ${esc(p.v[ci][1])}"></span><span class="nm">${esc(p.n)}</span><span class="meta">${cena}<span class="dots" aria-label="${ok.length} ${ok.length === 1 ? 'barva' : ok.length < 5 ? 'barvy' : 'barev'}">${ok.length > 1 ? dots : ''}</span></span></button>`;
+  }).join('') : `<div class="empty"><b>Tady nic není</b>V téhle velikosti a kategorii teď nic skladem nemají. Zkus jinou kategorii nebo „Všechny“ velikosti.</div>`;
+}
+
+let C = null;
+function openDet(i) {
+  const p = najdi(i);
+  if (!p) return;
+  const v = v0();
+  C = {p, ci: hlavni(p, v), si: -1, ii: 0};
+  const moje = skladem(p, C.ci).filter(j => sedi(p.s[j], v));
+  if (v && moje.length === 1) C.si = moje[0];
+  drawDet();
+  $('#sheet').classList.add('on');
+  $('#sheet').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  history.pushState({d: 1}, '', '#kousek');
+}
+
+function fotky() {
+  const c = C.p.v[C.ci];
+  const f = [c[3]];
+  if (c[0] === C.p.sel && C.p.m) f.push(C.p.m);
+  return f.filter(Boolean);
+}
+
+function drawDet() {
+  const {p, ci, si} = C;
+  const v = v0();
+  const c = p.v[ci];
+  const f = fotky();
+  if (C.ii >= f.length) C.ii = 0;
+  const ok = skladem(p, ci);
+  const url = `https://www2.hm.com/cs_cz/productpage.${p.i}${c[0]}.html`;
+  const cena = p.rp ? `<span class="tag sale">${kc(p.rp)}<s>${kc(p.p)}</s></span>` : `<span class="tag">${kc(p.p)}</span>`;
+  $('#det').innerHTML = `
+    <div class="gal">
+      <div class="big"><img src="${img(f[C.ii], 1128)}" alt="${esc(p.n)}, ${esc(c[1])}"></div>
+      ${f.length > 1 ? `<div class="thumbs">${f.map((h, k) => `<button type="button" data-foto="${k}" aria-pressed="${k === C.ii}" aria-label="Fotka ${k + 1}"><img src="${img(h, 300)}" alt=""></button>`).join('')}</div>` : ''}
+    </div>
+    <div>
+      <h2>${esc(p.n)}</h2>
+      <div class="price">${cena}</div>
+      <h3>Barva: <span>${esc(c[1])}</span></h3>
+      <div class="cols">${p.v.map((x, k) => `<button type="button" data-barva="${k}" aria-pressed="${k === ci}" class="${barvaOk(p, k, v) ? '' : 'ne'}" aria-label="${esc(x[1])}"><img loading="lazy" src="${img(x[3], 300)}" alt=""></button>`).join('')}</div>
+      ${v && p.v.some((_, k) => !barvaOk(p, k, v)) ? '<p class="hint">Vybledlé barvy nemají tvoji velikost skladem.</p>' : ''}
+      <h3>Velikost${si >= 0 ? `: <span>${esc(p.s[si])}</span>` : ''}</h3>
+      <div class="sizes">${p.s.map((s, j) => {
+        const m = s.match(/^(.*?)\s*\((.*)\)\s*$/);
+        const has = ok.includes(j);
+        return `<button type="button" data-vel2="${j}" aria-pressed="${j === si}" ${has ? '' : 'disabled'} class="${v && has && sedi(s, v) ? 'moje' : ''}">${esc(m ? m[1] : s)}${m ? `<small>${esc(m[2].replace(/Y/g, ' let').replace(/M/g, ' měs.'))}</small>` : ''}</button>`;
+      }).join('')}</div>
+      <p class="hint">${ok.length ? 'Přeškrtnuté velikosti jsou vyprodané.' : 'Tahle barva je celá vyprodaná, zkus jinou.'}${v ? ' Tvoje velikost má růžový rámeček.' : ''}</p>
+      <div class="cta">
+        <button type="button" class="go" data-act="chci" ${si >= 0 ? '' : 'disabled'}>${si >= 0 ? 'Tohle chci!' : 'Nejdřív vyber velikost'}</button>
+        <p class="ext"><a href="${url}" target="_blank" rel="noopener">Víc fotek na stránce H&amp;M</a></p>
+      </div>
+    </div>`;
+}
+
+function zprava(vzkaz) {
+  const {p, ci, si} = C;
+  const k = KDO[S.kdo];
+  const c = p.v[ci];
+  const url = `https://www2.hm.com/cs_cz/productpage.${p.i}${c[0]}.html`;
+  const subj = `${k.jm} si vybrala z H&M: ${p.n}`;
+  const body = ['Ahoj tati,', 'vybrala jsem si tohle:', '', p.n, `Barva: ${c[1]}`, `Velikost: ${p.s[si].replace(/Y/g, ' let')}`, `Cena: ${kc(p.rp || p.p)}`, '', url]
+    .concat(vzkaz ? ['', vzkaz] : []).concat(['', k.jm]).join('\n');
+  return {href: `mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`, text: `${subj}\n\n${body}`};
+}
+
+function openModal() {
+  const {p, ci, si} = C;
+  const c = p.v[ci];
+  const pred = S.volba[S.kdo];
+  $('#box').innerHTML = `
+    <h2>Poslat přání tátovi?</h2>
+    <div class="sum"><img src="${img(c[3], 300)}" alt=""><div><p><b>${esc(p.n)}</b></p><p>Barva: ${esc(c[1])}</p><p>Velikost: ${esc(p.s[si])}</p><p>Cena: ${kc(p.rp || p.p)}</p></div></div>
+    ${pred ? `<p class="small">Tímhle nahradíš své předchozí přání (${esc(pred.n)}).</p>` : ''}
+    <label for="vzkaz">Chceš tátovi něco napsat? (nemusíš)</label>
+    <textarea id="vzkaz" placeholder="Třeba proč se ti to líbí…"></textarea>
+    <div class="btns">
+      <a class="go" id="poslat" href="#">Poslat tátovi</a>
+      <button type="button" class="back" data-act="zavri">Ještě ne</button>
+    </div>`;
+  $('#modal').classList.add('on');
+}
+
+function poslano(z) {
+  const {p, ci, si} = C;
+  const c = p.v[ci];
+  const d = new Date();
+  S.volba[S.kdo] = {i: p.i, n: p.n, barva: c[1], vel: p.s[si], h: c[3], kdy: `${d.getDate()}. ${d.getMonth() + 1}.`};
+  save();
+  $('#box').innerHTML = `
+    <h2>Skoro hotovo!</h2>
+    <div class="ok"><b>Teď se otevřel Mail.</b>Zkontroluj zprávu a nahoře klepni na modrou šipku Odeslat.</div>
+    <div class="btns"><button type="button" class="go" data-act="hotovo">Hotovo, odesláno</button></div>
+    <div class="small">Mail se neotevřel? Zkopíruj zprávu a pošli ji tátovi jinak (na ${esc(MAIL)}).<br><button type="button" data-act="kopie">Zkopírovat zprávu</button> <span id="kop"></span></div>`;
+  $('#box').dataset.text = z.text;
+}
+
+function zavriVse() {
+  $('#modal').classList.remove('on');
+  $('#sheet').classList.remove('on');
+  document.body.style.overflow = '';
+  C = null;
+}
+
+function redraw() { save(); drawTop(); drawGrid(); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,a');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.kdo) { S.kdo = d.kdo; S.cat = -1; redraw(); window.scrollTo(0, 0); }
+  else if (d.vel !== undefined) { S.vel[S.kdo] = Number(d.vel); redraw(); }
+  else if (d.cat !== undefined) { S.cat = Number(d.cat); redraw(); $('main').scrollIntoView({block: 'start'}); }
+  else if (d.p) openDet(d.p);
+  else if (d.barva !== undefined) {
+    C.ci = Number(d.barva); C.ii = 0;
+    const ok = skladem(C.p, C.ci);
+    if (!ok.includes(C.si)) C.si = -1;
+    const v = v0(), moje = ok.filter(j => sedi(C.p.s[j], v));
+    if (C.si < 0 && v && moje.length === 1) C.si = moje[0];
+    drawDet();
+  }
+  else if (d.vel2 !== undefined) { C.si = Number(d.vel2); drawDet(); }
+  else if (d.foto !== undefined) { C.ii = Number(d.foto); drawDet(); }
+  else if (d.act === 'zpet') history.back();
+  else if (d.act === 'chci') openModal();
+  else if (d.act === 'zavri') $('#modal').classList.remove('on');
+  else if (d.act === 'hotovo') { history.back(); }
+  else if (d.act === 'zrus') { delete S.volba[S.kdo]; redraw(); }
+  else if (d.act === 'kopie') {
+    const txt = $('#box').dataset.text || '';
+    const done = () => { $('#kop').textContent = 'Zkopírováno.'; };
+    try { navigator.clipboard.writeText(txt).then(done, () => { $('#kop').textContent = 'Kopírování nejde, napiš tátovi název věci.'; }); } catch (err) { $('#kop').textContent = 'Kopírování nejde.'; }
+  }
+  else if (t.id === 'poslat') {
+    const z = zprava(($('#vzkaz').value || '').trim());
+    t.href = z.href;
+    setTimeout(() => poslano(z), 300);
+  }
+});
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') $('#modal').classList.remove('on'); });
+window.addEventListener('popstate', () => { if (C) { zavriVse(); redraw(); } });
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+
+const st = new Date(D.stamp + 'T12:00:00');
+$('#foot').textContent = `Nabídka z e-shopu H&M (www2.hm.com) ke dni ${st.getDate()}. ${st.getMonth() + 1}. ${st.getFullYear()}. Ceny a sklad se mezitím mohly změnit. Nic se tu nekupuje, přání jen odejde tátovi mailem.`;
+redraw();
+}
+</script>
+</body>
+</html>
