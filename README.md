@@ -36,6 +36,24 @@ Samostatná appka na plochu: https://latentlight-create.github.io/skola-hrou/psi
 - `pes.js` = vlastní kreslený SVG pes: tvary 37 plemen (`TVARY`), barvy, vzory (pálení, trikolóra, skvrny, merle, žíhání, maska, husky…), srst (krátká, dlouhá, huňatá, kudrnatá, drsná, hedvábná), uši, ocasy, nálady, pózy (stojí, sedí, leží, úklona, krčí se) a chody; API stejné jako `kone/kun.js`
 - `app.js` = motor převzatý z koní + psí widgety (chody 4 psů, z vlka pes, anatomie, čich, psí vidění, noc v pelíšku, řeč těla, srst, měřicí stěna, spřežení s povely); `hry.js`, `data.js`, `foto.js` (Wikimedia Commons); bez buildu
 
+## Příběh chleba (`chleb/`)
+
+Prvouka podle Zorčiny učebnice (Řemesla a obchod, str. 12–13): od zrnka přes mlýn až do pece. Průvodkyně je myška Zrnka a za každý oddíl Zorka upeče jedno pečivo do výlohy své pekárny.
+Samostatná appka na plochu: https://latentlight-create.github.io/skola-hrou/chleb/
+
+- 12 učebních oddílů:
+  - příběh v pěti komiksových obrázcích (žací stroj s koňmi z `../kone/kun.js`)
+  - seřazení příběhu, na poli, ve mlýně (vodní mlýn v řezu)
+  - zkoumej mouku smysly, suroviny a náčiní, kvásek
+  - pekař peče (díže, hnětení, kynutí, ošatky, pec)
+  - ve tři ráno (hodiny, ruční mlýnek), dřív a dnes
+  - v pekárně (obsluha zákazníků), co je v chlebu (složení na obalu)
+- 3 hry: pexeso, chytej suroviny, plakát pekárny
+- zkoušení u tabule a písemka se známkou; zajímavosti navíc (přísloví, chléb a sůl, chlebové placky)
+- `kresby.js` = myška, pečivo, náčiní, scény a pekárna (SVG); `app.js` = motor; `hry.js` = typy úloh; `data.js` = obsah, tahák a fotky z Wikimedia Commons; bez buildu
+- `hlas/` = nahrané texty k poslechu (hlas Zuzana z macOS). Po změně textů je přegeneruj: `mkdir -p /tmp/hlas && node src/chleb-hlas/gen.mjs chleb chleb/hlas /tmp/hlas src/chleb-hlas/pad.py`. Když soubor chybí, stránka použije hlas prohlížeče.
+- `?test` zpřístupní `window.__chl`; `?test&demo=pribeh2` otevře konkrétní krok
+
 ## Co jíme (`ziviny/`)
 
 Jednostránkový přehled pěti skupin živin (bílkoviny, tuky, sacharidy, vitaminy, minerální látky) podle Jirkova návrhu `ziviny-web-navrh.html`.
