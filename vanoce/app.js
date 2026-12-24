@@ -2,7 +2,7 @@
 'use strict';
 { const {mich,div,btn}=H, $=s=>document.querySelector(s), KL='vanoce-darky-2026-b';
 const LIDE={Z:{j:'Zorka',c:'#d8202f',m:'#ffe9a8',t:'#fff',n:10,hry:['konik','strom','pexeso','snehulak','rozdily','bludiste','vlocky','jesle'],uceni:['iy','nasob','deleni','scitani','ulohy','hodiny','rady','porovnej','vetrelec','pribuzna','bytbit']},
-  L:{j:'Lada',c:'#f2b632',m:'#c8202f',t:'#0b2f55',n:10,hry:['sifra','husky','koleda','zmizelo','vez','detektiv','skorapky','sudoku','svetla','kviz','osmismerka','presmycky']},
+  L:{j:'Lada',c:'#f2b632',m:'#c8202f',t:'#0b2f55',n:10,hry:['sifra','husky','koleda','zmizelo','vez','detektiv','skorapky','sudoku','svetla','kviz','osmismerka','presmycky'],uceni:['rovnice','plemena','shoda','zlomky','mesta','anglicky','sever']},
   M:{j:'Máma',c:'#2c9a5f',m:'#fff',t:'#fff',n:5,hry:['holkyM','tanec','cukrovi','kolecko','pantomimaM']},
   T:{j:'Táta',c:'#2b6cb8',m:'#fff',t:'#fff',n:5,hry:['zpev','pantomimaT','poslepu','kapr','holkyT']}}, KDO=Object.keys(LIDE);
 /* předvádění vybraná v nastavení (čísla 1–10 podle pořadí v hry-zive.js) */
