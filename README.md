@@ -56,11 +56,13 @@ Samostatná appka na plochu: https://latentlight-create.github.io/skola-hrou/chl
 
 ## Vánoční dárky (`vanoce/`)
 
-Štědrý večer 2026: člověk ťukne na svůj dárek, splní aktivitu a dostane číslo dárku pod stromečkem. 32 aktivit (Zorka 10, Lada 12, Máma 5, Táta 5).
+Štědrý večer 2026: člověk ťukne na svůj dárek, z nabídky si vybere aktivitu, splní ji a jde si vybrat dárek pod stromeček. Dárky se nečíslují. Splněné aktivity zůstanou v nabídce označené a znovu vybrat nejdou.
 
-- `app.js` úvod, spouštění her, číslo, nastavení. Čísla a stav jsou jen v `localStorage` daného zařízení.
-- `hry-zorka.js`, `hry-lada.js`, `hry-rodice.js` aktivity, `koledy.js` noty lidových koled, `zaklad.js` pomocné funkce a zvuky, `scena.js` noční krajina, `obr.js` obrázky.
-- Nastavení: podržet hvězdu vpravo nahoře 3 sekundy. Ve hře tatáž hvězda umí hru přeskočit a dát číslo rovnou.
+- Tři druhy aktivit: hry na iPadu (Zorka 8, Lada 12, Máma 5, Táta 5), živá předvádění před ostatními (10 návrhů na osobu, v nastavení se vybírá, které platí) a pro Zorku 11 úkolů z učiva 3. třídy.
+- `app.js` úvod, nabídka, spouštění her, pozvánka pro dárek, nastavení. Stav je jen v `localStorage` daného zařízení (klíč `vanoce-darky-2026-b`).
+- `hry-zorka.js`, `hry-ucivo.js`, `hry-lada.js`, `hry-rodice.js`, `hry-zive.js` aktivity, `koledy.js` noty lidových koled, `zaklad.js` pomocné funkce a zvuky, `scena.js` noční krajina, `obr.js` obrázky.
+- Hry na čas: stromeček 10 s (po neúspěchu o 1 s víc a ozdoby jinde), rozdíly 30 s (+5), bludiště 40 s (+10).
+- Nastavení: podržet hvězdu vpravo nahoře 3 sekundy. Ve hře tatáž hvězda umí aktivitu přeskočit.
 - Zvířata jsou z `../kone/kun.js` a `../psi/pes.js`.
 
 ## Co jíme (`ziviny/`)
