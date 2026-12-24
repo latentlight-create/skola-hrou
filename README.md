@@ -60,7 +60,7 @@ Samostatná appka na plochu: https://latentlight-create.github.io/skola-hrou/chl
 
 - Tři druhy aktivit: hry na iPadu (Zorka 8, Lada 12, Máma 5, Táta 5), živá předvádění před ostatními (10 návrhů na osobu, v nastavení se vybírá, které platí) a pro Zorku 11 úkolů z učiva 3. třídy.
 - `app.js` úvod, nabídka, spouštění her, pozvánka pro dárek, nastavení. Stav je jen v `localStorage` daného zařízení (klíč `vanoce-darky-2026-b`).
-- `hry-zorka.js`, `hry-ucivo.js`, `hry-lada.js`, `hry-rodice.js`, `hry-zive.js` aktivity, `koledy.js` noty lidových koled, `zaklad.js` pomocné funkce a zvuky, `scena.js` noční krajina, `obr.js` obrázky.
+- `hry-zorka.js`, `hry-ucivo.js`, `hry-lada.js`, `hry-rodice.js`, `hry-zive.js` aktivity, `koledy.js` noty lidových koled, `zaklad.js` pomocné funkce a zvuky, `scena.js` noční krajina, `obr.js` a `obr2.js` obrázky do nabídky (každá aktivita má vlastní).
 - Hry na čas: stromeček 10 s (po neúspěchu o 1 s víc a ozdoby jinde), rozdíly 30 s (+5), bludiště 40 s (+10).
 - Nastavení: podržet hvězdu vpravo nahoře 3 sekundy. Ve hře tatáž hvězda umí aktivitu přeskočit.
 - Zvířata jsou z `../kone/kun.js` a `../psi/pes.js`.
