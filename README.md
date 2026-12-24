@@ -54,6 +54,15 @@ Samostatná appka na plochu: https://latentlight-create.github.io/skola-hrou/chl
 - `hlas/` = nahrané texty k poslechu (hlas Zuzana z macOS). Po změně textů je přegeneruj: `mkdir -p /tmp/hlas && node src/chleb-hlas/gen.mjs chleb chleb/hlas /tmp/hlas src/chleb-hlas/pad.py`. Když soubor chybí, stránka použije hlas prohlížeče.
 - `?test` zpřístupní `window.__chl`; `?test&demo=pribeh2` otevře konkrétní krok
 
+## Vánoční dárky (`vanoce/`)
+
+Štědrý večer 2026: člověk ťukne na svůj dárek, splní aktivitu a dostane číslo dárku pod stromečkem. 32 aktivit (Zorka 10, Lada 12, Máma 5, Táta 5).
+
+- `app.js` úvod, spouštění her, číslo, nastavení. Čísla a stav jsou jen v `localStorage` daného zařízení.
+- `hry-zorka.js`, `hry-lada.js`, `hry-rodice.js` aktivity, `koledy.js` noty lidových koled, `zaklad.js` pomocné funkce a zvuky, `scena.js` noční krajina, `obr.js` obrázky.
+- Nastavení: podržet hvězdu vpravo nahoře 3 sekundy. Ve hře tatáž hvězda umí hru přeskočit a dát číslo rovnou.
+- Zvířata jsou z `../kone/kun.js` a `../psi/pes.js`.
+
 ## Co jíme (`ziviny/`)
 
 Jednostránkový přehled pěti skupin živin (bílkoviny, tuky, sacharidy, vitaminy, minerální látky) podle Jirkova návrhu `ziviny-web-navrh.html`.
