@@ -77,6 +77,17 @@ https://latentlight-create.github.io/skola-hrou/dracak/
 - `loutky.js` papírové loutky a ikony, `kulisy.js` kulisy (vše SVG v kódu), `zvuk.js` zvuky a čtení nahlas hlasem iPadu, `app.js` motor, profil a Kniha osudů. Kůň a husky jsou z `../kone/kun.js` a `../psi/pes.js`. Bez buildu.
 - Stav je jen v `localStorage` zařízení (klíč `dracak-1`), každá holka má svůj. Při změně souborů zvednout `?v=` v `index.html`.
 
+## Výprava do Litvínova (`vyprava/`)
+
+Hra pro obě holky naráz: pěšky z Prahy do Litvínova po skutečné trase, 177 km a 30 zastavení na skutečných místech. Vznikla po dvou kolech připomínek k Dračáku (větší mapa, reálná místa, starší styl, střídání, učení).
+https://latentlight-create.github.io/skola-hrou/vyprava/
+
+- Na začátku si každá vytočí na kole štěstí postavu, vlasy, oči, nos, ruce, dar a batoh; z toho plynou síla, rychlost, důvtip a kouzla. Věci do batohu a barvu bundy si vybírají samy.
+- `zastaveni.js` všech 30 zastavení (rozhodnutí, rozhlížení ve fotce, minihry, otázky: první pro Ladu, druhá pro Zorku), závěrečná zkouška paměti a konce; zápis je popsaný nahoře v souboru. `hry.js` sedm miniher, `kolo.js` kolo štěstí a věci, `postavy.js` hrdinky, `bytosti.js` svítící bytosti, `app.js` motor.
+- `mapa.jpg` je vykreslená z výškových dat (Open-Meteo/Copernicus, OpenTopoData/SRTM), řeky a trasa (`trasa.js`) jsou z OpenStreetMap (© přispěvatelé OpenStreetMap, trasa OSRM).
+- `foto.js` fotky z Wikimedia Commons s autorem a licencí, načítají se odtamtud (bez internetu se nezobrazí); uvedené jsou v deníku výpravy.
+- Fakta ověřená na Wikipedii a dalších zdrojích 28. 12. 2026. Stav je v `localStorage` (klíč `vyprava-1`). Při změně zvednout `?v=`.
+
 ## Co jíme (`ziviny/`)
 
 Jednostránkový přehled pěti skupin živin (bílkoviny, tuky, sacharidy, vitaminy, minerální látky) podle Jirkova návrhu `ziviny-web-navrh.html`.
