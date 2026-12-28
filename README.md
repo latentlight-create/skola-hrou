@@ -70,8 +70,10 @@ Samostatná appka na plochu: https://latentlight-create.github.io/skola-hrou/chl
 Hra „vyber si svůj osud“ podle zadání, které Lada a Zorka namluvily (prosinec 2026). Hráčka si vybere číslo (postava), tvar (moc), oči ve tmě (zvíře), měšec, nebo batoh, a království. Pak jí aplikace vypráví příběh a ona rozhoduje.
 https://latentlight-create.github.io/skola-hrou/dracak/
 
-- 10 postav, 8 mocí, 8 zvířat, 5 království, 117 scén, 65 konců, 8 náhodných setkání. Každá překážka má řešení pro každou moc, další cesty otevírá zvíře, věc v batohu a postava.
-- `data.js` postavy, moci, zvířata, věci, bydliště, setkání; `pribehy1.js` a `pribehy2.js` příběhy (zápis scén je popsaný nahoře v souboru, nový příběh = další klíč v `PR`)
+- Velký příběh **Kdo ukradl noc** (`pribeh-noc.js`, kresby v `noc-kresby.js`): 5 kapitol, medián 34 rozhodnutí, 9 konců, zápisník se stopami a sliby, paměť na to, komu hráčka pomohla, doslov. Vznikl podle připomínek holek (chtěly cíl, delší a složitější děj, průšvihy místo okamžitých konců a hlavolamy).
+- `hlavolamy.js`: šest hlavolamů (trubky, převoz, kód trezoru, falešná hvězda, tajné písmo, vodní plošina), každý ve dvou obtížnostech: Zorka lehčí, Lada těžší. Umějí poradit další krok a dají se obejít.
+- 5 krátkých příběhů: 10 postav, 8 mocí, 8 zvířat, 117 scén, 65 konců, 8 náhodných setkání. Každá překážka má řešení pro každou moc, další cesty otevírá zvíře, věc v batohu a postava.
+- `data.js` postavy, moci, zvířata, věci, bydliště, setkání; `pribehy1.js` a `pribehy2.js` příběhy (zápis scén je popsaný nahoře v souboru, nový příběh = další klíč v `PR`; značky velkého příběhu jsou popsané v `pribeh-noc.js`)
 - `loutky.js` papírové loutky a ikony, `kulisy.js` kulisy (vše SVG v kódu), `zvuk.js` zvuky a čtení nahlas hlasem iPadu, `app.js` motor, profil a Kniha osudů. Kůň a husky jsou z `../kone/kun.js` a `../psi/pes.js`. Bez buildu.
 - Stav je jen v `localStorage` zařízení (klíč `dracak-1`), každá holka má svůj. Při změně souborů zvednout `?v=` v `index.html`.
 

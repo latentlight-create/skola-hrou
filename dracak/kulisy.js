@@ -69,5 +69,5 @@ const K={
   jaro:()=>obloha('#8fd6f5','#d9f5e4','#fff3c4')+slunce(930,150,66,'#ffc93d')+skaly(410,170,'#a5cfe0',133,6)+rada(list,480,170,'#f5a9c8',135,9)+kopce(520,34,'#8fcf6a',132)+kopce(572,20,'#5fb554',134)+Array.from({length:26},(_,i)=>{ const x=(i*137)%1200, y=580+(i*31)%50; return C(x,y,6,['#fff','#ffd36b','#ff7fa8','#b48cff'][i%4])+C(x,y,2.500,'#e8902f'); }).join('')+trava(600,'#3f8f4a',9,40),
   cesta:()=>obloha('#6b5a9a','#c99ab8','#ffd9b8')+mesic(220,150,40)+kopce(420,70,'#9a78a8',143)+rada(list,480,190,'#7a5a90',145,9)+kopce(520,30,'#5b4478',142)+P('M420 660 Q520 580 420 540 Q360 516 460 500 H560 Q520 520 640 548 Q800 590 760 660Z','#e8cfa8')+kopce(640,30,'#3f2f5c',149)+trava(610,'#8f78b0',19,40) };
 const kresli=n=>`<svg class="kulisa" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${(K[n]||K.cesta)()}</svg>`;
-return {K,kresli};
+return {K,kresli,obloha,pap,kopce,skaly,smrk,list,rada,kmen,mraky,oblak,hvezdy,mesic,slunce,dum,trava,koruny,okno,prkna,krap,rnd,muchomurky};
 })();
