@@ -88,6 +88,17 @@ https://latentlight-create.github.io/skola-hrou/vyprava/
 - `foto.js` fotky z Wikimedia Commons s autorem a licencí, načítají se odtamtud (bez internetu se nezobrazí); uvedené jsou v deníku výpravy.
 - Fakta ověřená na Wikipedii a dalších zdrojích 28. 12. 2026. Stav je v `localStorage` (klíč `vyprava-1`). Při změně zvednout `?v=`.
 
+## Brána pod Hazmburkem (`hazmburk/`)
+
+Zkušební úsek nové Výpravy: volně průchozí mapa sedmi míst (Hazmburk, Třebenice, Boreč, Doksany, Budyně, Libochovice a ostrov v mlze, který na mapě není). Chodí se šipkami tam i zpátky, věci se berou do dvou batohů a přetahují se na postavy, na sebe a do brány. Princip je inspirovaný hrou ČT Déčko Bankovkovi: Vánoční překvapení, kresby, příběh a hádanky jsou vlastní.
+https://latentlight-create.github.io/skola-hrou/hazmburk/
+
+- Cíl je brána s tváří a třemi zámky. **Klíč**: sněhulákova poklička → vodník → kus ledu → Dech na Borči (vzbudí ho píšťalka = bezový prut + permoníkův nožík). **Čísla 8-9-6-4**: borečka → profesor Purkyně → sklíčko → čtyři nápisy v krajině. **Dračí oko**: křen → krokodýl s ohněm, lucerna + svíčka → mlha → Zapomněnka → granát → brus.
+- Vodník bere věci jen od Zorky (červená), krokodýl jen od Lady (modrá), aby si je holky podávaly. Klepadla na konci drží obě najednou.
+- `mista.js` místa, dialogy, co se kam dá přetáhnout (zápis je popsaný nahoře), nápisy `RUNY` a nápovědy psa `RADY`. `hadanky.js` váhy, okno v kapli, melodie, i/y (Zorka vyjmenovaná slova, Lada shoda přísudku), brus, věže. `malby.js` postavy a kulisy, `veci.js` věci do batohu, `app.js` motor.
+- Bere si `../psi/pes.js`, `../kone/kun.js`, `../vyprava/zvuk.js`, `../vyprava/postavy.js` a `../vyprava/mapa.jpg`. Podobu holek přebírá z rozehrané Výpravy, když v zařízení je.
+- `foto.js` fotky z Wikimedia Commons, načítají se odtamtud, autoři jsou na úvodní obrazovce. Stav je v `localStorage` (klíč `hazmburk-1`). Při změně zvednout `?v=`.
+
 ## Co jíme (`ziviny/`)
 
 Jednostránkový přehled pěti skupin živin (bílkoviny, tuky, sacharidy, vitaminy, minerální látky) podle Jirkova návrhu `ziviny-web-navrh.html`.
