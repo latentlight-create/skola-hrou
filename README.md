@@ -99,6 +99,18 @@ https://latentlight-create.github.io/skola-hrou/hazmburk/
 - Bere si `../psi/pes.js`, `../kone/kun.js`, `../vyprava/zvuk.js`, `../vyprava/postavy.js` a `../vyprava/mapa.jpg`. Podobu holek přebírá z rozehrané Výpravy, když v zařízení je.
 - `foto.js` fotky z Wikimedia Commons, načítají se odtamtud, autoři jsou na úvodní obrazovce. Stav je v `localStorage` (klíč `hazmburk-1`). Při změně zvednout `?v=`.
 
+## Kůň se sluncem na čele (`hvozd/`)
+
+Fantasy hra pro Ladu a Zorku, volně podle slovenské pohádky Slncový kôň. Stejný princip jako Hazmburk (průchozí mapa, dva batohy, přetahování), ale devět vymyšlených míst Temného hvozdu, čtyři podkovy do kamenné brány a vzpomínky babi Darinky a dědy Petra.
+https://latentlight-create.github.io/skola-hrou/hvozd/
+
+- Začátek: každá si ve čtyřech krocích složí hrdinku (`hrdinky.js`), obě najednou, a pojmenují vlče.
+- **Podkovy.** Měděná: láhev → jméno berana + mikrofon → bouřka → blesk zapálí výheň; mříž (sovy, houby, žáby = 5-8-6-3) → slza + zrcadla → ruda → foukání. Železná: sochor → páka → klíč + rok → potichu kolem medvěda. Zlatá: vzor dřevěnice → čučoriedky, cencúľ, mach → 4 litry. Stříbrná: sůl → tři ovečky → vlna → Zornička. Plátno → namalované křídlo → šarkan je přenese na Slunečnou horu.
+- **Vzpomínky** (`vzpominky.js`): šest otázek na babi a dědu, odpověď se ve hře použije a rozsvítí lucernu na buku. Text i nahrávky zůstávají jen v zařízení (`localStorage` klíč `hvozd-1`, IndexedDB `hvozd`), ven jdou jen tlačítkem Uložit knihu. Do repozitáře nikdy nedávat skutečné odpovědi.
+- **Telefon a hodinky** (`spojeni.js`, `ovladac.html`): u závěrečných vater. QR kód pro telefon, odkaz přes Zprávy pro hodinky; posílá se jen čas ťuknutí přes veřejný přenos ppng.io. Jde to i bez nich, prstem na iPadu.
+- `mista.js` místa, dialogy (Bača a Ježibaba slovensky, tlačítko česky), rady vlčete. `hadanky.js` patnáct hádanek, `malby.js` postavy, `veci.js` věci, `zvuk.js` pár nahrávek z Freesoundu (CC0, fujara František Krstenik) a mikrofon, `app.js` motor.
+- `bg/` pozadí vykreslená vlastním skriptem (procedurální malba), `bg/mapa.jpg` náhledy. Při změně zvednout `?v=`.
+
 ## Co jíme (`ziviny/`)
 
 Jednostránkový přehled pěti skupin živin (bílkoviny, tuky, sacharidy, vitaminy, minerální látky) podle Jirkova návrhu `ziviny-web-navrh.html`.
