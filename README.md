@@ -111,6 +111,18 @@ https://latentlight-create.github.io/skola-hrou/hvozd/
 - `mista.js` místa, dialogy (Bača a Ježibaba slovensky, tlačítko česky), rady vlčete. `hadanky.js` patnáct hádanek, `malby.js` postavy, `veci.js` věci, `zvuk.js` pár nahrávek z Freesoundu (CC0, fujara František Krstenik) a mikrofon, `app.js` motor.
 - `bg/` pozadí vykreslená vlastním skriptem (procedurální malba), `bg/mapa.jpg` náhledy. Při změně zvednout `?v=`.
 
+## Sedm světel pod horou (`svetla/`)
+
+Třetí průchozí hra pro Ladu a Zorku, zhruba dvakrát delší než Hazmburk a Hvozd. Vymyšlená vesnička Lichtendorf na německé straně Krušných hor: dřevění lidé (louskáček Křup, kouřící mužík, horník se svíčkou), nahoře sníh, dole štoly. Na světelném oblouku zhaslo sedm svíček a holky je nosí zpátky.
+https://latentlight-create.github.io/skola-hrou/svetla/
+
+- **Mapa:** 16 míst v řezu horou (4 × 4), dvě řady venku, dvě pod zemí. Po vločce od paní Zimy jezdí nahoře psí spřežení, po rozšoupání vozíků dole hunt.
+- **Hlavolamy (18):** hanojská pyramida, orgány v dřevěném panákovi, zrcadlové hodiny, krajka jedním tahem, světové strany, klouzačka po ledě, vlastní vločka (kreslení se šesti osami), kdo jak zimuje, bludiště po ozvěně, rozšoupání vozíků, soukolí, počítání na linkách Adama Riese, kouzelný čtverec, násobky na kamenech, čepice trpaslíků, tvrdost nerostů, zámek z německých číslovek, zhasínačka 3 × 3.
+- **Oříšky:** 22 chytáků a otázek (tělo, zvířata, počty) schovaných v ořeších; za jádra se platí veverce a Berggeistovi.
+- **Slovníček:** německá slova, která cestou zazní, se sama zapisují do zápisníku.
+- **Soubory:** `app.js` (stroj hry), `mista.js` (místa, postavy, rady), `hadanky.js`, `otazky.js`, `veci.js`, `malby.js`, `zvuk.js` (tiché zvuky a hrací strojek se Steigerlied), `bg/` (pozadí malovaná skriptem). Hrdinky a jejich podobu si hra bere z `hvozd/` (jen čte).
+- Stav se ukládá do `localStorage` pod klíčem `svetla-1`.
+
 ## Co jíme (`ziviny/`)
 
 Jednostránkový přehled pěti skupin živin (bílkoviny, tuky, sacharidy, vitaminy, minerální látky) podle Jirkova návrhu `ziviny-web-navrh.html`.
