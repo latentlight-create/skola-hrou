@@ -108,3 +108,8 @@ h1,h2,h3{font-family:var(--nad);font-weight:700;line-height:1.02;margin:0;text-w
 .napo{margin:0;padding:0 0 0 1.3em;display:grid;gap:10px;font-size:21px;line-height:1.32;background:var(--pap);color:var(--ink);border-radius:16px;padding:16px 20px 18px 46px}.napo .ne{color:#b3261e;font-weight:650}
 .bok .klav{margin:0}.bok .natahu{align-self:center}
 @keyframes toc{to{transform:rotate(360deg)}}@keyframes vrt{50%{transform:scaleX(-1)}}@keyframes pada{to{transform:translateY(1900%) rotate(220deg)}}
+
+/* nízká okna (iPad na šířku s lištou Safari, okno prohlížeče na počítači): klávesy vedle displeje a vyšší jen o kolik je místa */
+#hradal{flex:none}.h-zamek .vyreseno .kl{display:none}
+@media (max-height:800px) and (orientation:landscape){.hra .telo{gap:8px}.hra .pokyn{min-height:0}.klav,.bok .klav{flex:1 1 auto;min-height:0;max-height:300px;margin:0;grid-template-columns:auto auto;grid-template-rows:minmax(0,1fr);align-items:center}.klav output{font-size:56px;padding:8px 14px 12px;min-width:170px}.bok .klav output{font-size:46px;min-width:118px;padding:8px 10px 12px}.kl{height:100%;grid-template-columns:repeat(3,84px);grid-template-rows:repeat(4,minmax(0,1fr));gap:9px}.klv{height:auto;min-height:0;font-size:32px}.bok{gap:9px}}
+@media (max-height:660px) and (orientation:landscape){.sipy{grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px)}.cisla .pis{width:74px;height:74px;font-size:46px}.napo{font-size:18px;gap:6px;padding:10px 14px 12px 38px}.kos{min-height:110px}.kos svg{height:44px}#hradal{padding-top:6px;padding-bottom:8px}.hra .vyreseno .natahu{display:none}.zvk{min-height:56px;font-size:46px}}

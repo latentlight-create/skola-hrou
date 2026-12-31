@@ -8,14 +8,19 @@ const naTahu=(r,k)=>{ let n=r.querySelector('.natahu'); if(!n){ n=document.creat
 const stridac=(r,k='Z')=>{ naTahu(r,k); return { get k(){ return k; }, dal(){ k=k==='L'?'Z':'L'; naTahu(r,k); }, nastav(x){ k=x; naTahu(r,k); } }; };
 const klik=n=>{ if(!n) throw new Error('není na co ťuknout'); n.dispatchEvent(new MouseEvent('click',{bubbles:true})); };
 const T=(x,y,t,cl='svgt',x2='')=>`<text x="${x}" y="${y}" text-anchor="middle" class="${cl}" ${x2}>${t}</text>`;
-const dal=(r,pz,t,hot)=>{ pz.innerHTML=t; pz.classList.add('vys'); Zv.dobry(); H.cti(t); btn(r,'tl','Dál',()=>hot(0)).id='hradal'; };
+/* Vyřešeno: vysvětlení a hned pod ním Dál, aby ho v nízkém okně nezakryly batohy. Od téhle chvíle platí i zavření křížkem. */
+const dal=(r,pz,t,hot)=>{ pz.innerHTML=t; pz.classList.add('vys'); Zv.dobry(); H.cti(t); if(hot.vyreseno) hot.vyreseno(); r.classList.add('vyreseno'); const b=btn(r,'tl','Dál',()=>hot(0)); b.id='hradal'; pz.after(b); };
 const volby=(r,moznosti,fn)=>{ const l=el(r,'div','lista2'); for(const [t,ok] of [...moznosti].sort(()=>Math.random()-.5)){ const x=btn(l,'tl druhe',t,()=>{ if(l.dataset.h) return; if(ok){ l.dataset.h=1; x.classList.add('vyb'); l.querySelectorAll('button').forEach(z=>z.disabled=true); fn(true,t); } else { x.disabled=true; Zv.spatny(); fn(false,t); } }); x.dataset.ok=ok?1:0; } return l; };
 const tecky=(r,n)=>{ const d=el(r,'div','tecky','<i></i>'.repeat(n)); return i=>[...d.children].forEach((x,j)=>x.className=j<i?'je':j===i?'ted':''); };
 const SM={L:[-1,0],R:[1,0],U:[0,-1],D:[0,1]};
 const klavesy=(n,fn)=>{ const h=ev=>{ if(!n.isConnected) return removeEventListener('keydown',h); const s={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'}[ev.key]; if(s){ ev.preventDefault(); fn(s); } }; addEventListener('keydown',h); };
 const sipy=(r,fn)=>{ const d=el(r,'div','sipy'); for(const s of ['U','L','R','D']) btn(d,'sip s'+s,H.ik('sip')+'<b></b>',()=>fn(s),{U:'Nahoru',L:'Doleva',R:'Doprava',D:'Dolů'}[s]).dataset.s=s; return d; };
 const smerem=(svg,kde,fn)=>svg.addEventListener('click',ev=>{ const [x,y]=bod(svg,ev),[X,Y]=kde(), dx=x-X, dy=y-Y; if(Math.hypot(dx,dy)<30) return; fn(Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U')); });
-const cislice=(r,max,fn)=>{ const k=el(r,'div','klav'), out=el(k,'output','','&nbsp;'), g=el(k,'div','kl'); let s='', konec=false; const kr=()=>{ out.innerHTML=s||'&nbsp;'; }; for(const d of ['1','2','3','4','5','6','7','8','9','←','0','OK']) btn(g,'klv',d,()=>{ if(konec) return; Zv.klik(); if(d==='←') s=s.slice(0,-1); else if(d==='OK'){ if(!s) return; if(fn(s)) konec=true; else s=''; } else if(s.length<max) s+=d; kr(); }).dataset.d=d; return k; };
+/* Číselník. hned = správný kód, který se otevře sám po poslední číslici. Píše se i na klávesnici. */
+const cislice=(r,max,fn,hned)=>{ const k=el(r,'div','klav'), out=el(k,'output','','&nbsp;'), g=el(k,'div','kl'); let s='', konec=false; const kr=()=>{ out.innerHTML=s||'&nbsp;'; };
+ const zmack=d=>{ if(konec) return; Zv.klik(); if(d==='←') s=s.slice(0,-1); else if(d==='OK'){ if(!s) return; if(fn(s)) konec=true; else s=''; } else if(s.length<max){ s+=d; if(hned&&s===hned&&fn(s)) konec=true; } kr(); };
+ for(const d of ['1','2','3','4','5','6','7','8','9','←','0','OK']) btn(g,'klv',d,()=>zmack(d)).dataset.d=d;
+ const psani=ev=>{ if(!k.isConnected) return removeEventListener('keydown',psani); if(ev.ctrlKey||ev.metaKey||ev.altKey||document.querySelector('.chytac')) return; const d=/^[0-9]$/.test(ev.key)?ev.key:/^(Digit|Numpad)[0-9]$/.test(ev.code||'')?ev.code.slice(-1):ev.key==='Backspace'?'←':ev.key==='Enter'?'OK':''; if(d){ ev.preventDefault(); zmack(d); } }; addEventListener('keydown',psani); return k; };
 const HRA=window.HRA={};
 
 /* ---------- pyramida: Hanojská věž se čtyřmi patry ---------- */
@@ -168,7 +173,7 @@ HRA.mohs={n:'Který kámen je nejtvrdší',kdo:'LZ',f:(r,hot)=>{ const st=strida
  kr(); window.__hr={res:async()=>{ vyb=null; for(let z=0;z<30&&!serazeno();z++){ const i=rada.findIndex((k,j)=>j<4&&K[k][1]>K[rada[j+1]][1]), [x,y]=[rada[i],rada[i+1]]; klik(svg.querySelector(`[data-k="${x}"]`)); klik(svg.querySelector(`[data-k="${y}"]`)); } }}; }};
 
 /* ---------- zámek na tři německá čísla ---------- */
-HRA.zamek={n:'Zámek na tři čísla',kdo:'LZ',f:(r,hot)=>{ naTahu(r,'LZ'); const pz=el(r,'p','pokyn','Berggeist řekl: <b class="de">vier, zwei, sieben</b>. Která tři čísla to jsou?'); let ch=0; const k=cislice(r,3,s=>{ if(s==='427'){ dal(r,pz,'Vier je čtyři, zwei dvě a sieben sedm. Zámek cvakl.',hot); return true; } ch++; Zv.spatny(); pz.innerHTML=ch<2?'Zámek drží. Německá čísla umějí trpaslíci: spí vpravo za jezerem a u postýlek je mají napsaná. Podívejte se i do slovníčku v zápisníku.':'Křup radí: eins 1, zwei 2, drei 3, vier 4, fünf 5, sechs 6, sieben 7. A Berggeist řekl <b class="de">vier, zwei, sieben</b>.'; return false; });
+HRA.zamek={n:'Zámek na tři čísla',kdo:'LZ',f:(r,hot)=>{ naTahu(r,'LZ'); const pz=el(r,'p','pokyn','Berggeist řekl: <b class="de">vier, zwei, sieben</b>. Která tři čísla to jsou?'); let ch=0; const k=cislice(r,3,s=>{ if(s==='427'){ dal(r,pz,'Vier je čtyři, zwei dvě a sieben sedm. Zámek cvakl.',hot); return true; } ch++; Zv.spatny(); pz.innerHTML=ch<2?'Zámek drží. Německá čísla umějí trpaslíci: spí vpravo za jezerem a u postýlek je mají napsaná. Podívejte se i do slovníčku v zápisníku.':'Křup radí: eins 1, zwei 2, drei 3, vier 4, fünf 5, sechs 6, sieben 7. A Berggeist řekl <b class="de">vier, zwei, sieben</b>.'; return false; },'427');
  window.__hr={res:async()=>{ for(const z of ['4','2','7','OK']) klik(k.querySelector(`[data-d="${z}"]`)); }}; }};
 
 /* ---------- devět krystalů ---------- */
