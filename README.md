@@ -123,6 +123,17 @@ https://latentlight-create.github.io/skola-hrou/svetla/
 - **Soubory:** `app.js` (stroj hry), `mista.js` (místa, postavy, rady), `hadanky.js`, `otazky.js`, `veci.js`, `malby.js`, `zvuk.js` (tiché zvuky a hrací strojek se Steigerlied), `bg/` (pozadí malovaná skriptem). Hrdinky a jejich podobu si hra bere z `hvozd/` (jen čte).
 - Stav se ukládá do `localStorage` pod klíčem `svetla-1`.
 
+## Spící obr (`obr/`)
+
+Čtvrtá průchozí hra pro Ladu a Zorku: lidské tělo, přátelství a zvládání emocí, angličtina, matematika a logika, zároveň malá příprava na přijímačky na gymnázium. Obr Gorm leží sto let a na břiše mu vyrostla vesnice. Hlava zapomněla, proč se neprobudil, ale tělo si pamatuje: každá jeho část vydá jeden střípek snu.
+https://latentlight-create.github.io/skola-hrou/obr/
+
+- **Místa (13):** vesnice, dlaň, koleno, palec u nohy, ústa, krk, ucho, mozek, plíce, srdce, žaludek, ledviny, oko. Mapa je obr v řezu, po rozjetí krve po ní vozí krvinka.
+- **Hlavolamy (30):** 10 pro Ladu, 10 pro Zorku, 10 společných; vybral je Jirka z padesáti návrhů. Opravdové měření tepu (20 vteřin, tedy třetina minuty), společné dýchání, rozkazy v angličtině, chůze podle hlasu, skládání sítě krychle, sudoku z orgánů a další.
+- **Rodina:** hra posílá holky zeptat se táty, mamky, babičky a dědy. Odpovědi jdou zapsat i nahrát, na konci hlasy rodiny budí obra a vše se dá uložit jako rodinná kniha. Texty a nahrávky zůstávají jen v zařízení (`localStorage`, IndexedDB `obr`), do repozitáře nikdy nepatří.
+- **Soubory:** `app.js` (stroj hry), `mista.js` (místa, rozhovory, rady Kapky), `hadanky.js`, `pribeh.js` (střípky, otázky pro rodinu, nahrávání, kniha), `veci.js`, `malby.js`, `zvuk.js`, `bg/` (pozadí malovaná skriptem). Podobu hrdinek a kreslicí pomůcky bere z `hvozd/`, koně z `kone/` (jen čte).
+- Stav se ukládá do `localStorage` pod klíčem `obr-1`.
+
 ## Co jíme (`ziviny/`)
 
 Jednostránkový přehled pěti skupin živin (bílkoviny, tuky, sacharidy, vitaminy, minerální látky) podle Jirkova návrhu `ziviny-web-navrh.html`.
