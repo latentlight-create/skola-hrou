@@ -134,6 +134,16 @@ https://latentlight-create.github.io/skola-hrou/obr/
 - **Soubory:** `app.js` (stroj hry), `mista.js` (místa, rozhovory, rady Kapky), `hadanky.js`, `pribeh.js` (střípky, otázky pro rodinu, nahrávání, kniha), `veci.js`, `malby.js`, `zvuk.js`, `bg/` (pozadí malovaná skriptem). Podobu hrdinek a kreslicí pomůcky bere z `hvozd/`, koně z `kone/` (jen čte).
 - Stav se ukládá do `localStorage` pod klíčem `obr-1`.
 
+## Dům po prababičce (`dum/`)
+
+Pátá průchozí hra pro obě (leden 2027). Zdědily dům čarodějky, který se chystá odejít na vlastních botách. Šest obyvatel má v předsíni sbalené kufry; kdo dostane, co potřebuje, vybalí a dá holkám jeden slovenský řádek z prababiččina dopisu. Dveře bez kliky otevře ohnutá mosazná věc, kterou nosí od začátku (kľučka = klika).
+
+- **Skládání postavy** v deseti krocích (`hrdinky.js`): 16 účesů, halenky, sukně i kalhoty, boty, rukavice, klobouky, pláště, 10 bláznovin, 37 barev včetně duhové a galaxie; kouzelné jméno s míchačkou, 8 zvířat (`zvirata.js`, jednorožec z `../kone/kun.js`), 6 mocí. Bláznovina, zvíře i moc mají na každém místě vlastní text (`UMI` v `pribeh.js`) a dohrát jde s každou volbou.
+- **20 míst** (`mista.js`), 13 otevřených hned, u zavřených je zámek a přesně se řekne, co chybí. Tajné chodby přes mapu otevře lustr v jídelně.
+- **33 hlavolamů** (`hadanky.js`): 13 Lada, 13 Zorka, 7 spolu, k tomu vlastní látka a dobrovolná věž z klobouků. Hodně slovenštiny (pivnica, kel a kapusta, horké a horúce).
+- Věci (`veci.js`) se odevzdávají, zůstávají, nebo si je jedna z nich oblékne. Batohy mají 5, později 8 míst, zbytek visí na věšáku v předsíni.
+- Uložení `localStorage` klíč `dum-1`. Kreslicí pomůcky bere z `../hvozd/malby.js`. Při změně zvednout `?v=` v `index.html`.
+
 ## Co jíme (`ziviny/`)
 
 Jednostránkový přehled pěti skupin živin (bílkoviny, tuky, sacharidy, vitaminy, minerální látky) podle Jirkova návrhu `ziviny-web-navrh.html`.
